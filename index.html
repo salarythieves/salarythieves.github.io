@@ -52,14 +52,21 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* 직업 구성 */
 .comp{display:grid;grid-template-columns:224px minmax(0,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .comp-l{padding:26px 24px 24px 0;border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:12px;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 1px,transparent 1px 7px)}
+.comp-l .ttl{font-size:20px;font-weight:700;color:var(--hi);letter-spacing:-.01em}
 .comp-l b{font-size:30px;font-weight:700;letter-spacing:-.02em}
-.comp-l span{font-size:13px;color:var(--dim)}
+.comp-l .u{margin-left:4px;font-size:13px;color:var(--dim)}
+.comp .lo{color:#5F5D58}
+.key{display:flex;flex-direction:column;gap:3px;margin-top:8px;font-size:12px;color:var(--muted)}
+.key span{display:inline-flex;align-items:center;gap:8px}
+.key i{width:14px;height:4px;background:var(--soft)}.key .lo i{opacity:.32}
+.comp-l .key b{font-size:inherit;letter-spacing:0;font-weight:700;color:var(--ink)}.comp-l .key .lo b{color:inherit}
 .comp-r{padding:30px 0 24px 24px;display:flex;gap:4px}
 .seg{min-width:0}
-.seg i{display:block;height:6px}
-.seg .n{margin-top:14px;font-size:14px;font-weight:600}
-.seg .c{margin-top:2px;font-size:12px;color:var(--dim)}.seg .c b{color:var(--ink);font-weight:700}
+.seg i{display:flex;height:6px}.seg i em{display:block;min-width:0}.seg i em.lo{opacity:.32}
+.seg .n{margin-top:14px;font-size:16px;font-weight:700}
+.seg .c{margin-top:3px;font-size:14px;color:var(--faint);white-space:nowrap}.seg .c b{color:var(--ink);font-weight:700}
 .legend{display:none}
+.legend b{color:var(--ink);font-weight:700}
 
 /* 길드원 */
 .sec-h{margin:0;font-family:'Manrope','Noto Sans KR',sans-serif;font-weight:800;font-size:48px;line-height:1.1;letter-spacing:-.03em}
@@ -84,7 +91,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sub{font-size:12px;color:var(--faint)}
 .rk{font-size:13px;font-weight:600}
 .spec{color:var(--soft)}.pts{font-size:12px;color:var(--faint)}
-.il{font-size:16px;font-weight:700}
+.vs{font-style:normal;color:#4A4844;margin:0 .55em}
+.cic{flex:none;width:36px;height:36px;border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,.55)}
+.whob{display:flex;align-items:center;gap:12px;min-width:0}
 .pf{font-size:12.5px;color:var(--muted)}.pf b{font-weight:700}.pf .sep{color:#4A4844}
 .when{font-size:12.5px;color:var(--dim);text-align:right}
 .tag{font-size:11px;padding:1px 6px;margin-left:6px;border:1px solid var(--line);color:var(--muted);font-weight:400;vertical-align:2px}
@@ -92,7 +101,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cards{display:none}
 .empty{padding:40px 0;color:var(--muted)}
 
-/* 주요 소식 · 전문기술 */
+/* 주요 소식, 전문기술 */
 #updates,#professions{padding-top:88px;scroll-margin-top:16px}
 .feed{margin-top:24px;border-top:1px solid var(--line)}
 .ev{display:grid;grid-template-columns:72px 200px minmax(0,1fr);gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line2);font-size:14px}
@@ -111,8 +120,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .dh{padding:22px 24px 20px;border-bottom:1px solid rgba(255,255,255,.09)}
 .dh .row{display:flex;justify-content:space-between;align-items:center;min-height:20px}
 .x{width:44px;height:44px;margin:-12px -12px -12px 0;border:0;background:none;display:grid;place-items:center}
-.dn{margin-top:10px;font-size:30px;font-weight:700;line-height:1.25;letter-spacing:-.01em;overflow-wrap:anywhere}
+.dn{font-size:30px;font-weight:700;line-height:1.25;letter-spacing:-.01em;overflow-wrap:anywhere}
 .dm{margin-top:4px;font-size:13px;color:var(--muted)}
+.did{display:flex;align-items:center;gap:16px;margin-top:12px}.did > div{min-width:0}
+.dic{flex:none;width:64px;height:64px;border-radius:50%;box-shadow:0 4px 18px rgba(0,0,0,.6)}
 .figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid rgba(255,255,255,.09)}
 .figs > div{padding:14px 0 14px 16px;border-right:1px solid rgba(255,255,255,.09)}
 .figs > div:first-child{padding-left:24px}.figs > div:last-child{border-right:0}
@@ -165,7 +176,9 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
   .hero{padding:48px 0 44px}
   .crest{display:none}
   .comp{grid-template-columns:1fr}
-  .comp-l{flex-direction:row;align-items:baseline;justify-content:flex-start;border-right:0;padding:18px 0 0;background:none}
+  .comp-l{justify-content:flex-start;gap:6px;border-right:0;padding:18px 0 0;background:none}
+  .cnt{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 18px}
+  .key{flex-direction:row;gap:14px;margin-top:0}
   .comp-r{padding:14px 0 0}
   .seg .n,.seg .c{display:none}
   .legend{display:flex;flex-wrap:wrap;gap:6px 16px;padding:14px 0 18px;font-size:13px}
@@ -174,11 +187,11 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
   .chip{flex:none}
   .tbl{display:none}
   .cards{display:block}
-  .card{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 12px;align-items:center;width:100%;padding:14px 0;border:0;border-bottom:1px solid var(--line2);background:none;text-align:left}
+  .card{display:grid;grid-template-columns:40px 36px minmax(0,1fr);gap:3px 12px;align-items:center;width:100%;padding:14px 0;border:0;border-bottom:1px solid var(--line2);background:none;text-align:left}
   .card.on{background:rgba(217,178,95,.07)}
   .card .cl{grid-row:span 2;font-size:22px;font-weight:700}
-  .card .ci{text-align:right;font-size:16px;font-weight:700}
-  .card .cs{grid-column:2 / span 2;font-size:12px;color:var(--faint)}
+  .card .cic{grid-row:span 2}
+  .card .cs{grid-column:3;font-size:12px;color:var(--faint)}
   .ev{grid-template-columns:52px minmax(0,1fr);gap:4px 12px}.ev .t{grid-column:2}
   .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .pcell{padding:14px}.pcell .pv{font-size:26px}
@@ -203,7 +216,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
     <section class="hero">
       <div>
         <h1 id="title">Salary<br>Thieves.</h1>
-        <span class="sample" id="sampleBadge" hidden>예시 데이터 · 첫 자동 갱신 전</span>
+        <span class="sample" id="sampleBadge" hidden>예시 데이터 (첫 자동 갱신 전)</span>
       </div>
       <div class="crest" id="crestBox"><img id="crest" src="assets/alliance-crest.png" alt="" aria-hidden="true"></div>
     </section>
@@ -211,7 +224,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
     <div id="app"><div class="loading">길드 정보를 불러오는 중입니다…</div></div>
 
     <footer>
-      <span>데이터: Blizzard Battle.net API · 10레벨 이상이고 한 번 이상 접속을 종료한 캐릭터만 표시됩니다.</span>
+      <span>데이터: Blizzard Battle.net API<i class="vs">|</i>10레벨 이상이고 한 번 이상 접속을 종료한 캐릭터만 표시됩니다.</span>
       <span>팬 사이트이며 Blizzard Entertainment와 관련이 없습니다.</span>
     </footer>
   </div>
@@ -257,9 +270,9 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
   const tko = (m, n) => (TREE_KO[m.classId] && TREE_KO[m.classId][n]) || n;
   const rankName = (r) => (r == null ? '' : (D.site.rankNames && D.site.rankNames[r]) || r + '등급');
   const rankColor = (r) => RANK_COLOR[Math.min(r == null ? 9 : r, 4)] || '#8E8C86';
-  const ilvl = (m) => (m.ilvl ? Math.round(m.ilvl) : null);
-  const partial = (m) => m.ilvlTotal > 0 && m.ilvlKnown < m.ilvlTotal;
-  const ilvlNote = (m) => '장비 ' + m.ilvlTotal + '개 중 ' + (m.ilvlKnown || 0) + '개의 아이템 레벨로 계산';
+  const VS = '<i class="vs">|</i>';
+  const CLASS_ICON = { 1: 'warrior', 2: 'paladin', 3: 'hunter', 4: 'rogue', 5: 'priest', 7: 'shaman', 8: 'mage', 9: 'warlock', 11: 'druid' };
+  const icon = (m, cls) => (CLASS_ICON[m.classId] ? '<img class="' + cls + '" src="assets/classes/' + CLASS_ICON[m.classId] + '.webp" alt="' + esc(cname(m)) + '" width="64" height="64">' : '');
   const profs = (m) => ((m.professions && m.professions.primary) || []).map((p) => Object.assign({}, p, { name: pko(p.name) }));
   const secs = (m) => ((m.professions && m.professions.secondary) || []).map((p) => Object.assign({}, p, { name: pko(p.name) }));
   const byslug = (s) => D.members.find((m) => m.slug === s);
@@ -276,7 +289,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
     return (dt.getMonth() + 1) + '월 ' + dt.getDate() + '일';
   }
   const mmdd = (t) => { const d = new Date(t); return String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0'); };
-  const fmt = (t) => { const d = new Date(t); return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+  const stamp = (t) => { const d = new Date(t); return mmdd(t) + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
 
   // ---------- 데이터 ----------
   async function load(first) {
@@ -286,7 +299,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
         fetch('data/guild.json' + v).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }),
         fetch('data/events.json' + v).then((r) => (r.ok ? r.json() : { events: [] })).catch(() => ({ events: [] })),
       ]);
-      D = g; EV = e.events || [];
+      D = g; EV = (e.events || []).filter((x) => x.t !== 'ilvl');
       let linked = false;
       if (first) {
         const c = new URLSearchParams(location.hash.slice(1)).get('c');
@@ -301,7 +314,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
   }
 
   function sorted(ms) {
-    return ms.slice().sort((a, b) => (b.level || 0) - (a.level || 0) || (b.ilvl || 0) - (a.ilvl || 0) || String(a.name).localeCompare(String(b.name), 'ko'));
+    return ms.slice().sort((a, b) => (b.level || 0) - (a.level || 0) || String(a.name).localeCompare(String(b.name), 'ko'));
   }
   function filtered() {
     return sorted(D.members.filter((m) => (S.cls == null || m.classId === S.cls) && (!S.prof || profs(m).concat(secs(m)).some((p) => p.name === S.prof))));
@@ -319,8 +332,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
     const hrs = D.site.refreshHours || 3;
     const late = !D.sample && Date.now() - Date.parse(D.updatedAt) > (hrs * 2 + 1) * 3600e3;
     $('live').classList.toggle('late', late);
-    $('liveText').textContent = late ? '갱신 지연' : '자동 갱신 · ' + hrs + '시간마다';
-    $('live').title = D.updatedAt ? '마지막 갱신 ' + fmt(D.updatedAt) : '';
+    $('liveText').textContent = '업데이트 : ' + (D.updatedAt ? stamp(D.updatedAt) : '–') + (late ? ' (지연)' : '');
 
     if (!S.sel || !byslug(S.sel)) {
       const f = sorted(D.members.filter((m) => !m.private))[0] || D.members[0];
@@ -340,17 +352,30 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
   }
 
   function classCounts() {
-    const c = {};
-    D.members.forEach((m) => { c[m.classId] = (c[m.classId] || 0) + 1; });
-    return Object.keys(c).map(Number).sort((a, b) => c[b] - c[a] || a - b).map((id) => ({ id, n: c[id] }));
+    const c = {}, hi = {};
+    D.members.forEach((m) => {
+      c[m.classId] = (c[m.classId] || 0) + 1;
+      if ((m.level || 0) >= maxLv()) hi[m.classId] = (hi[m.classId] || 0) + 1;
+    });
+    return Object.keys(c).map(Number).sort((a, b) => c[b] - c[a] || a - b).map((id) => ({ id, n: c[id], hi: hi[id] || 0 }));
   }
 
   function compHTML() {
     const cc = classCounts(), total = D.members.length;
     const nm = (id) => CLASS_KO[id] || (D.classes[id] && D.classes[id].name) || '기타';
-    return '<section class="comp" aria-label="직업 구성"><div class="comp-l"><div class="lbl">직업 구성</div><div><b class="mn">' + total + '</b><span> 명 · ' + cc.length + '개 직업</span></div></div>' +
-      '<div><div class="comp-r">' + cc.map((c) => '<div class="seg" style="flex:' + c.n + '"><i style="background:' + (CLASS_COLOR[c.id] || '#888') + '"></i><div class="n ell" style="color:' + (CLASS_COLOR[c.id] || '#ccc') + '">' + esc(nm(c.id)) + '</div><div class="c mn"><b>' + c.n + '</b> · ' + Math.round((c.n / total) * 100) + '%</div></div>').join('') + '</div>' +
-      '<div class="legend">' + cc.map((c) => '<span style="color:' + (CLASS_COLOR[c.id] || '#ccc') + '">' + esc(nm(c.id)) + ' <span class="mn" style="color:var(--dim)">' + c.n + '</span></span>').join('') + '</div></div></section>';
+    const hiAll = cc.reduce((s, c) => s + c.hi, 0);
+    // 만렙 인원은 밝게, 만렙이 아닌 인원은 흐리게
+    const nums = (c) => [c.hi ? '<b>' + c.hi + '</b>' : '', c.n > c.hi ? '<span class="lo">' + (c.n - c.hi) + '</span>' : ''].filter(Boolean).join('<span class="lo"> + </span>');
+    const bar = (c, col) => (c.hi ? '<em style="flex:' + c.hi + ';background:' + col + '"></em>' : '') + (c.n > c.hi ? '<em class="lo" style="flex:' + (c.n - c.hi) + ';background:' + col + '"></em>' : '');
+    return '<section class="comp" aria-label="직업 구성"><div class="comp-l"><div class="ttl">직업 구성</div>' +
+      '<div class="cnt"><div><b class="mn">' + total + '</b><span class="u">명</span></div>' +
+      '<div class="key"><span><i></i>' + maxLv() + '레벨 <b class="mn">' + hiAll + '</b></span><span class="lo"><i></i>' + maxLv() + '레벨 미만 <b class="mn">' + (total - hiAll) + '</b></span></div></div></div>' +
+      '<div><div class="comp-r">' + cc.map((c) => {
+        const col = CLASS_COLOR[c.id] || '#888';
+        return '<div class="seg" style="flex:' + c.n + '"><i>' + bar(c, col) + '</i><div class="n ell" style="color:' + col + '">' + esc(nm(c.id)) + '</div>' +
+          '<div class="c mn">' + nums(c) + ' (' + Math.round((c.n / total) * 100) + '%)</div></div>';
+      }).join('') + '</div>' +
+      '<div class="legend">' + cc.map((c) => '<span style="color:' + (CLASS_COLOR[c.id] || '#ccc') + '">' + esc(nm(c.id)) + ' <span class="mn">' + nums(c) + '</span></span>').join('') + '</div></div></section>';
   }
 
   function chipsHTML() {
@@ -382,19 +407,18 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
       const c = color(m), pct = Math.min(100, Math.round(((m.level || 0) / maxLv()) * 100));
       return '<tr data-slug="' + esc(m.slug) + '"' + (m.slug === S.sel ? ' class="on"' : '') + '>' +
         '<td><div class="lvn mn">' + esc(m.level == null ? '' : m.level) + '</div><div class="lvb"><span style="width:' + pct + '%;background:' + c + '"></span></div></td>' +
-        '<td><button type="button" class="who" style="color:' + c + '">' + fullName(m) + '</button>' + tags(m) + '<div class="sub">' + esc((race(m) ? race(m) + ' ' : '') + cname(m)) + '</div></td>' +
+        '<td><div class="whob">' + icon(m, 'cic') + '<div><button type="button" class="who" style="color:' + c + '">' + fullName(m) + '</button>' + tags(m) + '<div class="sub">' + esc((race(m) ? race(m) + ' ' : '') + cname(m)) + '</div></div></div></td>' +
         '<td class="rk" style="color:' + rankColor(m.rank) + '">' + esc(rankName(m.rank)) + '</td>' +
         '<td class="spec">' + specText(m) + '</td>' +
-        '<td class="il mn">' + (ilvl(m) == null ? '<span class="sub">—</span>' : partial(m) ? '<span title="' + esc(ilvlNote(m)) + '" style="color:var(--muted)">≈' + ilvl(m) + '</span>' : ilvl(m)) + '</td>' +
         '<td class="pf">' + profText(m) + '</td>' +
         '<td class="when">' + esc(rel(m.lastLogin)) + '</td></tr>';
     }).join('');
     const cards = ms.map((m) => '<button type="button" class="card' + (m.slug === S.sel ? ' on' : '') + '" data-slug="' + esc(m.slug) + '">' +
       '<span class="cl mn">' + esc(m.level == null ? '' : m.level) + '</span>' +
+      icon(m, 'cic') +
       '<span class="ell" style="font-size:15px;font-weight:600;color:' + color(m) + '">' + fullName(m) + '</span>' +
-      '<span class="ci mn">' + (ilvl(m) == null ? '' : (partial(m) ? '≈' : '') + ilvl(m)) + '</span>' +
-      '<span class="cs">' + esc([race(m) + ' ' + cname(m), rankName(m.rank), m.talents && m.talents.name ? tko(m, m.talents.name) : ''].filter((x) => x && x.trim()).join(' · ')) + '</span></button>').join('');
-    return '<table class="tbl"><thead><tr><th>레벨</th><th>캐릭터</th><th>등급</th><th>특성</th><th>아이템 레벨</th><th>전문기술</th><th style="text-align:right">최근 접속</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<span class="cs">' + [race(m) + ' ' + cname(m), rankName(m.rank), m.talents && m.talents.name ? tko(m, m.talents.name) : ''].filter((x) => x && x.trim()).map(esc).join(VS) + '</span></button>').join('');
+    return '<table class="tbl"><thead><tr><th>레벨</th><th>캐릭터</th><th>등급</th><th>특성</th><th>전문기술</th><th style="text-align:right">최근 접속</th></tr></thead><tbody>' + rows + '</tbody></table>' +
       '<div class="cards">' + cards + '</div>';
   }
 
@@ -402,7 +426,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
     const list = EV.slice(0, S.evMore ? 40 : 10);
     const what = (e) => ({
       join: '길드 합류', leave: '길드 탈퇴', max: e.to + '레벨 달성', level: '레벨 ' + e.from + ' → ' + e.to,
-      ilvl: '아이템 레벨 ' + e.from + ' → ' + e.to, prof: pko(e.prof || '') + ' ' + (e.to || '') + ' 달성',
+      prof: pko(e.prof || '') + ' ' + (e.to || '') + ' 달성',
       rank: '등급 ' + rankName(e.from) + ' → ' + rankName(e.to),
     }[e.t] || e.t);
     let h = '<section id="updates" aria-label="주요 소식"><h2 class="sec-h sm">주요 소식.</h2><div class="feed">';
@@ -420,7 +444,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
     });
     const names = Object.keys(agg).sort((a, b) => agg[b].n - agg[a].n || a.localeCompare(b, 'ko'));
     let h = '<section id="professions" aria-label="전문기술"><h2 class="sec-h sm">전문기술.</h2>';
-    h += names.length ? '<div class="pgrid">' + names.map((n) => '<button type="button" class="pcell" data-prof="' + esc(n) + '" aria-pressed="' + (S.prof === n) + '"><span><span class="pn" style="display:block">' + esc(n) + '</span><span class="pc mn" style="display:block">숙련 ' + cap() + ' · ' + agg[n].c + '명</span></span><span class="pv mn">' + agg[n].n + '<small> 명</small></span></button>').join('') + '</div>'
+    h += names.length ? '<div class="pgrid">' + names.map((n) => '<button type="button" class="pcell" data-prof="' + esc(n) + '" aria-pressed="' + (S.prof === n) + '"><span><span class="pn" style="display:block">' + esc(n) + '</span><span class="pc mn" style="display:block">숙련 ' + cap() + ' (' + agg[n].c + '명)</span></span><span class="pv mn">' + agg[n].n + '<small> 명</small></span></button>').join('') + '</div>'
       : '<div class="secline">전문기술 정보가 아직 없습니다.</div>';
     return h + '</section>';
   }
@@ -430,12 +454,11 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
     if (!m) return '<div class="note">목록에서 캐릭터를 고르세요.</div>';
     const c = color(m), main = m.main && byslug(m.main);
     let h = '<div class="dh"><div class="row"><span class="lbl">캐릭터 상세</span><button type="button" class="x" id="closeDetail" aria-label="상세 닫기"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#8E8C86" stroke-width="2" stroke-linecap="round"/></svg></button></div>' +
-      '<div class="dn" style="color:' + c + '">' + fullName(m) + '</div>' +
-      '<div class="dm">' + esc((race(m) ? race(m) + ' ' : '') + cname(m)) + (m.talents && m.talents.points ? ' · ' + esc(tko(m, m.talents.name || '')) + ' ' + esc(m.talents.points) : '') + (main ? ' · 본캐 ' + fullName(main) : '') + '</div></div>' +
+      '<div class="did">' + icon(m, 'dic') + '<div><div class="dn" style="color:' + c + '">' + fullName(m) + '</div>' +
+      '<div class="dm">' + esc((race(m) ? race(m) + ' ' : '') + cname(m)) + (m.talents && m.talents.points ? VS + esc(tko(m, m.talents.name || '')) + ' ' + esc(m.talents.points) : '') + (main ? VS + '본캐 ' + fullName(main) : '') + '</div></div></div></div>' +
       '<div class="figs"><div><div class="lbl">레벨</div><div class="v mn">' + esc(m.level == null ? '–' : m.level) + '</div></div>' +
-      '<div><div class="lbl">아이템 레벨</div><div class="v mn">' + (ilvl(m) == null ? '–' : (partial(m) ? '≈' : '') + ilvl(m)) + '</div>' +
-      (partial(m) ? '<div class="lbl" title="' + esc(ilvlNote(m)) + '">장비 ' + (m.ilvlKnown || 0) + '/' + m.ilvlTotal + '개 기준</div>' : '') + '</div>' +
-      '<div><div class="lbl">길드 등급</div><div class="r" style="color:' + rankColor(m.rank) + '">' + esc(rankName(m.rank) || '–') + '</div></div></div>';
+      '<div><div class="lbl">길드 등급</div><div class="r" style="color:' + rankColor(m.rank) + '">' + esc(rankName(m.rank) || '–') + '</div></div>' +
+      '<div><div class="lbl">최근 접속</div><div class="r">' + esc(rel(m.lastLogin) || '–') + '</div></div></div>';
 
     if (m.private) {
       h += '<div class="note"><b>상세 정보 확인 불가</b><br>배틀넷 계정의 개인정보 설정에서 <b>커뮤니티 사이트 및 앱</b> 공개가 꺼져 있어 장비와 전문기술을 불러올 수 없습니다. 본인이 Battle.net 계정 관리 → 개인정보 → 게임 데이터 및 프로필에서 켜면 다음 갱신부터 표시됩니다.</div>';
@@ -451,7 +474,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
       if (!g) return '<div class="slot none" style="--q:#3A3F44;--qt:transparent"><span class="ic"></span><span class="t"><span class="n" style="display:block;color:var(--faint)">비어 있음</span><span class="s" style="display:block">' + SLOT_KO[slot] + '</span></span></div>';
       const i = gearIndex.push(g) - 1, q = Q[g.quality] || Q.COMMON, sn = SLOT_KO[g.slot] || g.slotName || '';
       return '<button type="button" class="slot" data-gi="' + i + '" style="--q:' + q + ';--qt:' + q + '55" aria-label="' + esc(sn + ': ' + g.name) + '"><span class="ic">' + (g.icon ? '<img src="' + esc(g.icon) + '" alt="" loading="lazy">' : '') + '</span>' +
-        '<span class="t"><span class="n ell" style="display:block">' + esc(g.name) + '</span><span class="s mn" style="display:block">' + esc(sn) + (g.ilvl ? ' · ' + g.ilvl : '') + '</span></span></button>';
+        '<span class="t"><span class="n ell" style="display:block">' + esc(g.name) + '</span><span class="s mn" style="display:block">' + esc(sn) + '</span></span></button>';
     };
     if ((m.gear || []).length) {
       const armor = ARMOR.concat(['SHIRT', 'TABARD'].filter((s) => by[s]));
@@ -468,7 +491,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
       const full = p.skill >= cap(), w = Math.min(100, Math.round(((p.skill || 0) / cap()) * 100));
       h += '<div><div class="l"><span>' + esc(p.name) + '</span><span class="mn" style="color:' + (full ? 'var(--gold)' : 'var(--muted)') + '">' + esc(p.skill || 0) + ' / ' + esc(p.max || cap()) + '</span></div><div class="bar"><span style="width:' + w + '%;background:' + (full ? 'var(--gold)' : 'var(--soft)') + '"></span></div></div>';
     });
-    if (ss.length) h += '<div class="sec mn">' + ss.map((p) => esc(p.name) + ' ' + esc(p.skill || 0)).join(' · ') + '</div>';
+    if (ss.length) h += '<div class="sec mn">' + ss.map((p) => esc(p.name) + ' ' + esc(p.skill || 0)).join(VS) + '</div>';
     h += '</div>';
     return h + actsHTML(m);
   }
@@ -483,7 +506,6 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
     const t = g.tip || {}, q = Q[g.quality] || Q.COMMON;
     let h = '<div class="t1" style="color:' + q + '">' + esc(g.name) + '</div>';
     if (t.desc) h += '<div class="g">' + esc(t.desc) + '</div>';
-    if (t.lvl) h += '<div class="y mn">' + esc(t.lvl) + '</div>';
     if (t.bind) h += '<div>' + esc(t.bind) + '</div>';
     if (t.unique) h += '<div>' + esc(t.unique) + '</div>';
     if (t.inv || t.sub) h += '<div class="two"><span>' + esc(t.inv || '') + '</span><span>' + esc(t.sub || '') + '</span></div>';
@@ -502,7 +524,6 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
       (t.set.effects || []).forEach((e) => { h += '<div class="' + (e.on ? 'g' : 'q') + '">' + esc(e.t || '') + '</div>'; });
     }
     if (t.flavor) h += '<div class="y">"' + esc(t.flavor) + '"</div>';
-    if (!t.lvl && g.ilvl) h += '<div class="q mn">아이템 레벨 ' + g.ilvl + '</div>';
     return h;
   }
 
