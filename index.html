@@ -260,6 +260,8 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
   const rankName = (r) => (r == null ? '' : (D.site.rankNames && D.site.rankNames[r]) || r + '등급');
   const rankColor = (r) => RANK_COLOR[Math.min(r == null ? 9 : r, 4)] || '#8E8C86';
   const ilvl = (m) => (m.ilvl ? Math.round(m.ilvl) : null);
+  const partial = (m) => m.ilvlTotal > 0 && m.ilvlKnown < m.ilvlTotal;
+  const ilvlNote = (m) => '장비 ' + m.ilvlTotal + '개 중 ' + (m.ilvlKnown || 0) + '개의 아이템 레벨로 계산';
   const profs = (m) => ((m.professions && m.professions.primary) || []).map((p) => Object.assign({}, p, { name: pko(p.name) }));
   const secs = (m) => ((m.professions && m.professions.secondary) || []).map((p) => Object.assign({}, p, { name: pko(p.name) }));
   const byslug = (s) => D.members.find((m) => m.slug === s);
@@ -385,14 +387,14 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
         '<td><button type="button" class="who" style="color:' + c + '">' + fullName(m) + '</button>' + tags(m) + '<div class="sub">' + esc((race(m) ? race(m) + ' ' : '') + cname(m)) + '</div></td>' +
         '<td class="rk" style="color:' + rankColor(m.rank) + '">' + esc(rankName(m.rank)) + '</td>' +
         '<td class="spec">' + specText(m) + '</td>' +
-        '<td class="il mn">' + (ilvl(m) == null ? '<span class="sub">—</span>' : ilvl(m)) + '</td>' +
+        '<td class="il mn">' + (ilvl(m) == null ? '<span class="sub">—</span>' : partial(m) ? '<span title="' + esc(ilvlNote(m)) + '" style="color:var(--muted)">≈' + ilvl(m) + '</span>' : ilvl(m)) + '</td>' +
         '<td class="pf">' + profText(m) + '</td>' +
         '<td class="when">' + esc(rel(m.lastLogin)) + '</td></tr>';
     }).join('');
     const cards = ms.map((m) => '<button type="button" class="card' + (m.slug === S.sel ? ' on' : '') + '" data-slug="' + esc(m.slug) + '">' +
       '<span class="cl mn">' + esc(m.level == null ? '' : m.level) + '</span>' +
       '<span class="ell" style="font-size:15px;font-weight:600;color:' + color(m) + '">' + fullName(m) + '</span>' +
-      '<span class="ci mn">' + (ilvl(m) == null ? '' : ilvl(m)) + '</span>' +
+      '<span class="ci mn">' + (ilvl(m) == null ? '' : (partial(m) ? '≈' : '') + ilvl(m)) + '</span>' +
       '<span class="cs">' + esc([race(m) + ' ' + cname(m), rankName(m.rank), m.talents && m.talents.name ? tko(m, m.talents.name) : ''].filter((x) => x && x.trim()).join(' · ')) + '</span></button>').join('');
     return '<table class="tbl"><thead><tr><th>레벨</th><th>캐릭터</th><th>등급</th><th>특성</th><th>아이템 레벨</th><th>전문기술</th><th style="text-align:right">최근 접속</th></tr></thead><tbody>' + rows + '</tbody></table>' +
       '<div class="cards">' + cards + '</div>';
@@ -436,7 +438,8 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
       '<div class="dn" style="color:' + c + '">' + fullName(m) + '</div>' +
       '<div class="dm">' + esc((race(m) ? race(m) + ' ' : '') + cname(m)) + (m.talents && m.talents.points ? ' · ' + esc(tko(m, m.talents.name || '')) + ' ' + esc(m.talents.points) : '') + (main ? ' · 본캐 ' + fullName(main) : '') + '</div></div>' +
       '<div class="figs"><div><div class="lbl">레벨</div><div class="v mn">' + esc(m.level == null ? '–' : m.level) + '</div></div>' +
-      '<div><div class="lbl">아이템 레벨</div><div class="v mn">' + (ilvl(m) == null ? '–' : ilvl(m)) + '</div></div>' +
+      '<div><div class="lbl">아이템 레벨</div><div class="v mn">' + (ilvl(m) == null ? '–' : (partial(m) ? '≈' : '') + ilvl(m)) + '</div>' +
+      (partial(m) ? '<div class="lbl" title="' + esc(ilvlNote(m)) + '">장비 ' + (m.ilvlKnown || 0) + '/' + m.ilvlTotal + '개 기준</div>' : '') + '</div>' +
       '<div><div class="lbl">길드 등급</div><div class="r" style="color:' + rankColor(m.rank) + '">' + esc(rankName(m.rank) || '–') + '</div></div></div>';
 
     if (m.private) {

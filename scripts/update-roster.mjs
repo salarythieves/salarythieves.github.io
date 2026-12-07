@@ -30,6 +30,7 @@ const MAX_LEVEL = Number(config.maxLevel || 60);
 const PROF_CAP = Number(config.professionCap || 300);
 const ICON_FETCH_LIMIT = Number(process.env.ICON_FETCH_LIMIT || 400);
 const ICON_RETRY_DAYS = 7;
+const ITEM_LEVEL_FETCH_LIMIT = Number(process.env.ITEM_LEVEL_FETCH_LIMIT || 300);
 const EVENTS_KEEP = 300;
 
 const CLIENT_ID = process.env.BLIZZARD_CLIENT_ID;
@@ -192,16 +193,54 @@ function normItem(it) {
 const ILVL_SLOTS = ['HEAD', 'NECK', 'SHOULDER', 'BACK', 'CHEST', 'WRIST', 'HANDS', 'WAIST', 'LEGS', 'FEET',
   'FINGER_1', 'FINGER_2', 'TRINKET_1', 'TRINKET_2', 'MAIN_HAND', 'OFF_HAND', 'RANGED'];
 
-function averageIlvl(gear) {
-  if (!gear.length) return null;
+// 착용한 장비 중 아이템 레벨을 아는 것들의 평균. 양손 무기는 보조장비 칸까지 두 번 셉니다.
+function averageKnown(gear) {
   const by = Object.fromEntries(gear.map((g) => [g.slot, g]));
-  let sum = 0;
+  let sum = 0, known = 0, total = 0;
   for (const s of ILVL_SLOTS) {
     let g = by[s];
     if (s === 'OFF_HAND' && !g && by.MAIN_HAND?.invType === 'TWOHWEAPON') g = by.MAIN_HAND;
-    sum += g?.ilvl || 0;
+    if (!g) continue;
+    total++;
+    if (g.ilvl > 0) { sum += g.ilvl; known++; }
   }
-  return Math.round((sum / ILVL_SLOTS.length) * 10) / 10;
+  return { avg: known ? Math.round((sum / known) * 10) / 10 : null, known, total };
+}
+
+const positive = (v) => (typeof v === 'number' && v > 0 ? v : null);
+
+// 2026년 11월 24~25일 점검 이후 포에버 API가 장비의 아이템 레벨을 빼고 보내는 문제가 있어,
+// 아이템 정보 API(/data/wow/item/{id})에서 레벨을 받아 캐시에 모아 둡니다.
+async function resolveItemLevels(members, cache) {
+  cache.ilvl ||= {};
+  cache.ilvlMissed ||= {};
+  const now = Date.now();
+  const need = new Set();
+  for (const m of members) {
+    for (const g of m.gear || []) {
+      if (!g.id) continue;
+      if (g.ilvl > 0) { cache.ilvl[g.id] = g.ilvl; delete cache.ilvlMissed[g.id]; continue; }
+      if (cache.ilvl[g.id]) continue;
+      const missedAt = cache.ilvlMissed[g.id];
+      if (missedAt && now - Date.parse(missedAt) < ICON_RETRY_DAYS * 864e5) continue;
+      need.add(g.id);
+    }
+  }
+  const ids = [...need].slice(0, ITEM_LEVEL_FETCH_LIMIT);
+  await pool(ids, CONCURRENCY, async (id) => {
+    try {
+      const item = await api(`/data/wow/item/${id}`, NS.static, { optional: true });
+      const lv = positive(typeof item?.level === 'object' ? item.level?.value : item?.level);
+      if (lv) { cache.ilvl[id] = lv; delete cache.ilvlMissed[id]; }
+      else cache.ilvlMissed[id] = new Date().toISOString();
+    } catch {
+      cache.ilvlMissed[id] = new Date().toISOString();
+    }
+  });
+  for (const m of members) for (const g of m.gear || []) {
+    if (!(g.ilvl > 0) && cache.ilvl[g.id]) g.ilvl = cache.ilvl[g.id];
+  }
+  return ids.length;
 }
 
 function normProfessions(p) {
@@ -358,7 +397,7 @@ async function fetchCharacter(entry) {
     race: profile.race?.name,
     raceId: profile.race?.id ?? m.raceId,
     gender: profile.gender?.type,
-    ilvl: profile.equipped_item_level ?? profile.average_item_level ?? averageIlvl(gear),
+    ilvlApi: positive(profile.equipped_item_level) ?? positive(profile.average_item_level),
     lastLogin: profile.last_login_timestamp ?? null,
     talents: normTalents(specs),
     professions: normProfessions(professions),
@@ -383,7 +422,9 @@ function diffEvents(prev, curr, at) {
     if (m.level != null && o.level != null && m.level > o.level) {
       events.push({ t: m.level >= MAX_LEVEL ? 'max' : 'level', ...who(m), from: o.level, to: m.level, at });
     }
-    if (m.ilvl && o.ilvl && Math.floor(m.ilvl) > Math.floor(o.ilvl)) {
+    // 장비가 실제로 바뀌었을 때만 기록 (아이템 레벨을 새로 알게 되어 평균이 오른 경우는 제외)
+    const gearIds = (x) => (x.gear || []).map((g) => g.id).sort().join(',');
+    if (m.ilvl && o.ilvl && gearIds(m) !== gearIds(o) && Math.floor(m.ilvl) > Math.floor(o.ilvl)) {
       events.push({ t: 'ilvl', ...who(m), from: Math.floor(o.ilvl), to: Math.floor(m.ilvl), at });
     }
     const oldProfs = new Map([...(o.professions?.primary || []), ...(o.professions?.secondary || [])].map((p) => [profKo(p.name), p]));
@@ -446,6 +487,16 @@ async function main() {
     }
   });
 
+  const levelFetches = await resolveItemLevels(members, cache);
+  for (const m of members) {
+    if (m.private || !Array.isArray(m.gear)) continue;
+    const a = averageKnown(m.gear);
+    const api = positive(m.ilvlApi);
+    m.ilvl = api ?? a.avg;
+    m.ilvlKnown = api ? a.total : a.known;
+    m.ilvlTotal = a.total;
+    delete m.ilvlApi;
+  }
   const iconFetches = await resolveIcons(members, cache);
   const { classes, races } = await resolveClasses(cache);
 
@@ -490,7 +541,7 @@ async function main() {
   const priv = members.filter((m) => m.private).length;
   console.log(
     `완료: ${members.length}명 (비공개 ${priv}명, 실패 ${failed}명), 새 변화 ${newEvents.length}건, ` +
-      `아이콘 조회 ${iconFetches}건, API 호출 ${stats.calls}회 (재시도 ${stats.retries}), ${((Date.now() - started) / 1000).toFixed(1)}초`
+      `아이템 레벨 조회 ${levelFetches}건, 아이콘 조회 ${iconFetches}건, API 호출 ${stats.calls}회 (재시도 ${stats.retries}), ${((Date.now() - started) / 1000).toFixed(1)}초`
   );
 }
 
