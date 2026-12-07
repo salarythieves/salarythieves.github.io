@@ -5,247 +5,218 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Salary Thieves 길드 현황판</title>
 <meta name="description" content="와우 포에버 길드원 현황판">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 4l16 6v12c0 11-7 18-16 22C15 40 8 33 8 22V10z' fill='%231E2530' stroke='%23D4B26A' stroke-width='3'/%3E%3Cpath d='M16 19l8 6 8-6M16 27l8 6 8-6' fill='none' stroke='%23D4B26A' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" href="assets/alliance-crest.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0F1218;--panel:#171C24;--raised:#1B212A;--line:#222A35;--line2:#2A3240;--line3:#3A4352;--text:#E8E6E1;--soft:#C7CDD6;--muted:#9AA3B2;--dim:#8A93A3;--gold:#D4B26A;--goldbg:#2A2416;--ok:#7BD88F;--warn:#E8B44C}
+:root{--ink:#ECEAE4;--hi:#F4F2EC;--soft:#C9C6BE;--muted:#A9A69E;--dim:#8E8C86;--faint:#77746E;--line:rgba(255,255,255,.1);--line2:rgba(255,255,255,.07);--gold:#D9B25F}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{color-scheme:dark}
-body{margin:0;background:var(--bg);color:var(--text);font-family:'Noto Sans KR',system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:14px;line-height:1.5}
-a{color:var(--gold)}a:hover{color:#E9CC8A}
-button,input,select{font:inherit;color:inherit}
-button{cursor:pointer}
+html{color-scheme:dark;scroll-behavior:smooth}
+body{margin:0;background:#09090B;color:var(--ink);font-family:'Noto Sans KR',system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:14px;line-height:1.5}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+a{color:var(--ink)}a:hover{color:var(--gold)}
+button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.num{font-variant-numeric:tabular-nums}
+.mn{font-family:'Manrope','Noto Sans KR',sans-serif;font-variant-numeric:tabular-nums}
+.lbl{font-size:11px;color:var(--faint);letter-spacing:.02em}
 .ell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.wrap{max-width:1440px;margin:0 auto;padding:32px 40px 48px;display:flex;flex-direction:column;gap:24px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px}
-.h2{margin:0;font-size:16px;font-weight:700}
-.hint{font-size:12px;color:var(--dim)}
 
-/* 상단 */
-.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
-.brand{display:flex;align-items:center;gap:16px;min-width:0}
-.brand h1{margin:0;font-family:'Noto Serif KR',serif;font-size:30px;line-height:1.2;color:#F2EDE3}
-.brand p{margin:4px 0 0;color:var(--muted)}
-.pill{display:inline-block;font-size:12px;padding:2px 10px;border-radius:999px;background:var(--goldbg);color:var(--gold);vertical-align:middle}
-.status{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.status .st{text-align:right}
-.status .live{display:flex;align-items:center;justify-content:flex-end;gap:8px;font-size:13px;color:#A8E0B4}
-.status .live.late{color:#F0CB7E}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}
-.late .dot{background:var(--warn)}
-.status .when{font-size:13px;color:var(--muted)}
-.btn{height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line3);background:var(--raised);color:var(--text);font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
-.btn:hover{background:#222935;color:var(--text)}
-.btn.gold{background:var(--gold);border-color:var(--gold);color:#17130A;font-weight:700}
-.btn.gold:hover{background:#E0C17E;color:#17130A}
+/* 배경 */
+.page{position:relative;min-height:100vh;overflow:hidden;background-color:#09090B;background-image:radial-gradient(ellipse 800px 380px at 80% 130px,rgba(52,128,150,.30),transparent 72%),radial-gradient(ellipse 700px 320px at 6% 1500px,rgba(34,82,104,.16),transparent 70%),radial-gradient(ellipse 700px 300px at 94% 2400px,rgba(40,90,110,.13),transparent 70%),linear-gradient(180deg,#0E2330 0,#0A141B 900px,#09090B 1900px)}
+.clouds{position:absolute;top:0;left:0;width:100%;height:1100px;object-fit:cover;opacity:.62;pointer-events:none}
+.wrap{position:relative;max-width:1440px;margin:0 auto;padding:0 48px}
 
-/* 요약 */
-.stats{display:flex;flex-wrap:wrap;gap:16px}
-.tile{flex:1 1 160px;padding:16px 18px}
-.tile .k{font-size:13px;color:var(--muted)}
-.tile .v{font-size:28px;font-weight:700;line-height:1.3}
-.tile .v small{font-size:14px;font-weight:400;color:var(--muted)}
-.tile .s{font-size:12px;color:var(--dim)}
-.comp{flex:2 1 380px;display:flex;flex-direction:column;gap:12px}
-.bar{display:flex;height:14px;gap:2px;border-radius:7px;overflow:hidden;background:var(--line)}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px}
-.legend span{display:inline-flex;align-items:center;gap:6px;color:var(--soft)}
-.legend i{width:8px;height:8px;border-radius:2px;display:inline-block}
-.legend b{color:var(--text)}
+/* 머리줄 */
+.top{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px;border-bottom:1px solid rgba(255,255,255,.09)}
+.brand{display:flex;align-items:center;gap:14px;font-family:'Manrope','Noto Sans KR',sans-serif;font-weight:800;font-size:16px;letter-spacing:-.01em}
+.brand img{display:block;height:52px;width:auto}
+.nav{display:flex;gap:36px;font-size:13px}
+.nav a{text-decoration:none;color:var(--dim)}.nav a:hover{color:var(--ink)}
+.status{display:flex;align-items:center;gap:20px}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.live i{width:6px;height:6px;border-radius:50%;background:#7BD88F}
+.live.late{color:#F0CB7E}.live.late i{background:#E8B44C}
+.pill{height:40px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:transparent;font-size:13px}
+.pill:hover{border-color:var(--gold)}
 
-/* 도구 */
-.tools{display:flex;flex-direction:column;gap:12px}
-.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.search{display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;flex:1 1 240px;max-width:340px;border-radius:10px;border:1px solid var(--line2);background:var(--panel)}
-.search input{flex:1;min-width:0;border:0;outline:none;background:transparent}
-.sel{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
-.sel select{height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line2);background:var(--panel);color:var(--text)}
-.check{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--soft);min-height:44px}
-.check input{width:18px;height:18px;accent-color:var(--gold)}
-.seg{display:flex;margin-left:auto;border:1px solid var(--line2);border-radius:10px;overflow:hidden}
-.seg button{height:42px;padding:0 16px;border:0;background:transparent;color:var(--muted)}
-.seg button[aria-pressed="true"]{background:var(--line2);color:#F2EDE3;font-weight:500}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:var(--panel);display:inline-flex;align-items:center;gap:8px}
-.chip[aria-pressed="true"]{border-color:var(--gold);background:var(--goldbg);color:#F2EDE3}
-.chip .cnt{color:var(--dim);font-size:12px}
+/* 제목 */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:24px;padding:96px 0 88px}
+.hero h1{margin:0;font-family:'Manrope','Noto Sans KR',sans-serif;font-weight:800;font-size:clamp(56px,9vw,104px);line-height:.96;letter-spacing:-.045em;color:var(--hi);overflow-wrap:anywhere}
+.crest{position:relative;isolation:isolate}
+.crest::before{content:'';position:absolute;left:50%;top:50%;width:520px;height:420px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(217,178,95,.14),rgba(52,128,150,.10) 40%,transparent 68%);z-index:-1;pointer-events:none}
+.crest img{display:block;height:200px;width:auto;opacity:.95;filter:drop-shadow(0 8px 24px rgba(0,0,0,.45))}
+.sample{display:inline-block;margin-top:20px;font-size:11px;padding:3px 10px;border-radius:999px;border:1px solid rgba(217,178,95,.45);color:var(--gold)}
 
-/* 본문 */
-.main{display:flex;gap:24px;align-items:flex-start}
-.content{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:24px}
-.roster{overflow:hidden}
-.roster-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line)}
-.tblbox{overflow-x:auto}
-table{width:100%;border-collapse:collapse}
-th,td{padding:10px 12px;text-align:left;white-space:nowrap}
-thead tr{background:#131820;font-size:12px;color:var(--dim)}
-th{font-weight:500}
-tbody tr{border-top:1px solid var(--line);cursor:pointer}
-tbody tr:hover{background:#1A2029}
-tbody tr.on{background:#1F2834}
-.who{display:flex;align-items:center;gap:10px}
-.nm{border:0;background:none;padding:0;font-weight:700;text-align:left}
-.sur{font-weight:400;color:var(--muted)}
-.sub{font-size:12px;color:var(--dim)}
-.lv{display:flex;align-items:center;gap:8px}
-.lv b{min-width:22px}
-.lvbar{width:56px;height:5px;border-radius:3px;background:var(--line2);overflow:hidden}
-.lvbar span{display:block;height:100%}
-.soft{color:var(--soft)}
-.pts{font-size:12px;color:var(--dim)}
-.pchips{display:flex;gap:6px;font-size:12px}
-.pc{padding:3px 8px;border-radius:6px;background:var(--line);color:var(--soft)}
-.pc b{color:var(--text)}
-.pc.cap b{color:var(--gold)}
-.tag{font-size:11px;padding:1px 6px;border-radius:5px;background:var(--line2);color:var(--soft);margin-left:6px;font-weight:400}
-.tag.warn{background:#3A2E14;color:#F0CB7E}
-.empty{padding:40px 16px;text-align:center;color:var(--muted)}
-.badge{flex:none;border-radius:50%;display:grid;place-items:center;overflow:hidden}
-.badge img{width:100%;height:100%;object-fit:cover}
+/* 직업 구성 */
+.comp{display:grid;grid-template-columns:224px minmax(0,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.comp-l{padding:26px 24px 24px 0;border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:12px;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 1px,transparent 1px 7px)}
+.comp-l b{font-size:30px;font-weight:700;letter-spacing:-.02em}
+.comp-l span{font-size:13px;color:var(--dim)}
+.comp-r{padding:30px 0 24px 24px;display:flex;gap:4px}
+.seg{min-width:0}
+.seg i{display:block;height:6px}
+.seg .n{margin-top:14px;font-size:14px;font-weight:600}
+.seg .c{margin-top:2px;font-size:12px;color:var(--dim)}.seg .c b{color:var(--ink);font-weight:700}
+.legend{display:none}
 
-/* 카드 보기 */
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;padding:16px}
-.mcard{background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;text-align:left;width:100%}
-.mcard:hover{border-color:var(--line3)}
-.mcard.on{border-color:var(--gold)}
-.mcard .top1{display:flex;align-items:center;gap:12px}
-.mcard .il{margin-left:auto;text-align:right;flex:none;white-space:nowrap}
-.mcard .il b{display:block;font-size:18px;line-height:1.2}
-.mcard .il span{font-size:11px;color:var(--dim)}
-.mcard .bot{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px}
-.mcard .bot .when{margin-left:auto;color:var(--dim)}
+/* 길드원 */
+.sec-h{margin:0;font-family:'Manrope','Noto Sans KR',sans-serif;font-weight:800;font-size:48px;line-height:1.1;letter-spacing:-.03em}
+.sec-h.sm{font-size:40px}
+#roster{padding-top:72px;scroll-margin-top:16px}
+.chips{display:flex;flex-wrap:wrap;gap:0 30px;margin-top:28px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.chip{min-height:52px;padding:0;border:0;border-bottom:2px solid transparent;background:none;font-weight:500}
+.chip[aria-pressed="true"]{border-bottom-color:var(--gold);font-weight:700}
+.chip .n{font-size:12px;color:var(--faint);font-weight:500}
+.chip.clear{color:var(--muted);margin-left:auto}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 448px;gap:0 32px;align-items:start;padding-top:8px}
+.left{min-width:0}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{padding:14px 12px 10px;font-weight:500;text-align:left;font-size:11px;color:var(--faint);white-space:nowrap}
+.tbl td{padding:14px 12px;vertical-align:middle;white-space:nowrap}
+.tbl tbody tr{border-bottom:1px solid var(--line2);cursor:pointer}
+.tbl tbody tr:hover{background:rgba(255,255,255,.03)}
+.tbl tbody tr.on{background:rgba(217,178,95,.07)}
+.lvn{font-size:20px;font-weight:700;line-height:1.1}
+.lvb{width:44px;height:2px;margin-top:5px;background:rgba(255,255,255,.1)}.lvb span{display:block;height:100%}
+.who{border:0;background:none;padding:0;text-align:left;font-size:15px;font-weight:600}
+.sub{font-size:12px;color:var(--faint)}
+.rk{font-size:13px;font-weight:600}
+.spec{color:var(--soft)}.pts{font-size:12px;color:var(--faint)}
+.il{font-size:16px;font-weight:700}
+.pf{font-size:12.5px;color:var(--muted)}.pf b{font-weight:700}.pf .sep{color:#4A4844}
+.when{font-size:12.5px;color:var(--dim);text-align:right}
+.tag{font-size:11px;padding:1px 6px;margin-left:6px;border:1px solid var(--line);color:var(--muted);font-weight:400;vertical-align:2px}
+.tag.warn{border-color:rgba(232,180,76,.5);color:#F0CB7E}
+.cards{display:none}
+.empty{padding:40px 0;color:var(--muted)}
 
-/* 아래 카드 */
-.lower{display:flex;flex-wrap:wrap;gap:24px}
-.lower .card{padding:16px 18px;display:flex;flex-direction:column;gap:12px}
-.profsum{flex:2 1 420px}
-.feed{flex:1 1 300px}
-.ptiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.ptile{padding:10px 12px;border-radius:8px;background:var(--raised);border:1px solid transparent;display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;min-height:44px}
-.ptile:hover{border-color:var(--line3)}
-.ptile .c{font-size:13px}
-.ptile .c em{font-style:normal;color:var(--gold)}
-.recipe{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:12px}
-.recipe .search{flex:none;max-width:none}
+/* 최근 변화 · 전문기술 */
+#updates,#professions{padding-top:88px;scroll-margin-top:16px}
+.feed{margin-top:24px;border-top:1px solid var(--line)}
+.ev{display:grid;grid-template-columns:72px 200px minmax(0,1fr);gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line2);font-size:14px}
+.ev .d{color:var(--faint);font-size:12px}.ev .w{font-weight:600}.ev .t{color:var(--muted)}
+.more{margin-top:14px;min-height:44px;padding:0;border:0;background:none;color:var(--muted);font-size:13px;text-decoration:underline;text-underline-offset:4px}
+.ph{display:flex;justify-content:space-between;align-items:end;gap:16px}
+.ph span{font-size:12px;color:var(--dim)}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.pcell{display:flex;justify-content:space-between;align-items:end;gap:8px;padding:18px 20px;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:none;text-align:left}
+.pcell:hover{background:rgba(255,255,255,.03)}.pcell[aria-pressed="true"]{background:rgba(217,178,95,.08)}
+.pcell .pn{font-size:14px;color:var(--soft)}.pcell .pc{font-size:12px;color:var(--gold);margin-top:2px}
+.pcell .pv{font-size:32px;font-weight:700;line-height:1}.pcell .pv small{font-size:13px;color:var(--dim);font-weight:500}
+.secline{margin-top:14px;font-size:13px;color:var(--dim)}
+
+/* 캐릭터 상세 */
+.detail{position:sticky;top:24px;margin-top:4px;border:1px solid rgba(255,255,255,.13);background:rgba(9,15,20,.88);max-height:calc(100vh - 48px);overflow:auto;overscroll-behavior:contain}
 .detail:focus{outline:none}
-.rres{display:flex;flex-direction:column;gap:6px;font-size:13px}
-.rres .r{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
-.rres .r > span{color:var(--soft)}
-.linkbtn{border:0;background:none;padding:2px 0;font-weight:700}
-.ev{display:flex;justify-content:space-between;gap:12px;font-size:13px}
-.ev .w{flex:none;color:var(--dim)}
-.more{align-self:flex-start;height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line2);background:transparent;color:var(--soft);font-size:13px}
-
-/* 상세 */
-.detail{flex:0 0 420px;width:420px;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;overscroll-behavior:contain}
-.dhead{padding:18px;display:flex;gap:14px;align-items:center;border-bottom:1px solid var(--line)}
-.dhead .t{flex:1;min-width:0}
-.dhead .n{font-size:20px;font-weight:700;line-height:1.3}
-.dhead .chips2{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:12px}
-.dhead .chips2 span{padding:2px 8px;border-radius:6px;background:var(--line)}
-.dhead .chips2 .g{background:var(--goldbg);color:var(--gold)}
-.x{width:44px;height:44px;flex:none;border-radius:8px;border:0;background:transparent;display:grid;place-items:center}
-.x:hover{background:var(--line)}
-.dsec{padding:16px 18px;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid var(--line)}
-.dsec h3{margin:0;font-size:15px}
-.dtitle{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.gear{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-.slot{display:flex;align-items:center;gap:8px;padding:6px;border-radius:8px;min-width:0;background:var(--raised);border:1px solid var(--raised);text-align:left;width:100%}
-.slot:hover,.slot:focus-visible,.slot.act{border-color:var(--q);background:#212834}
-.slot.none{opacity:.55;cursor:default}
-.slot.none:hover{border-color:var(--raised);background:var(--raised)}
-.ic{position:relative;width:34px;height:34px;flex:none;border-radius:6px;border:1.5px solid var(--q);display:grid;place-items:center;font-size:11px;color:var(--q);overflow:hidden;background:var(--qbg)}
-.ic img{width:100%;height:100%;object-fit:cover}
-.ic .il{position:absolute;right:0;bottom:0;font-size:9px;line-height:1;padding:1px 2px;background:rgba(0,0,0,.75);color:#fff;border-top-left-radius:4px}
-.slot .tx{min-width:0;display:flex;flex-direction:column}
-.slot .sl{font-size:11px;color:var(--dim)}
-.slot .in{font-size:13px;color:var(--q)}
-.qlegend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted)}
-.qlegend i{font-style:normal}
-.pbar{display:flex;flex-direction:column;gap:4px}
-.pbar .l{display:flex;justify-content:space-between;font-size:13px}
-.pbar .l span:last-child{color:var(--muted)}
-.track{height:6px;border-radius:3px;background:var(--line2);overflow:hidden}
-.track span{display:block;height:100%;background:var(--gold)}
-.sec2{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
-.sec2 .l{font-size:12px;color:var(--soft)}
-.sec2 .track{height:4px}
-.sec2 .track span{background:var(--dim)}
-details.rc summary{cursor:pointer;font-size:13px;color:var(--soft);min-height:32px;display:flex;align-items:center}
-details.rc ul{margin:4px 0 0;padding-left:18px;font-size:13px;color:var(--soft);columns:2;column-gap:16px}
-.dact{padding:14px 18px 18px;display:flex;gap:8px;flex-wrap:wrap}
-.dact > *{flex:1 1 150px}
-.note{font-size:13px;color:var(--soft);background:var(--raised);border-radius:8px;padding:12px 14px;line-height:1.6}
+.dh{padding:22px 24px 20px;border-bottom:1px solid rgba(255,255,255,.09)}
+.dh .row{display:flex;justify-content:space-between;align-items:center;min-height:20px}
+.x{width:44px;height:44px;margin:-12px -12px -12px 0;border:0;background:none;display:grid;place-items:center}
+.dn{margin-top:10px;font-size:30px;font-weight:700;line-height:1.25;letter-spacing:-.01em;overflow-wrap:anywhere}
+.dm{margin-top:4px;font-size:13px;color:var(--muted)}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid rgba(255,255,255,.09)}
+.figs > div{padding:14px 0 14px 16px;border-right:1px solid rgba(255,255,255,.09)}
+.figs > div:first-child{padding-left:24px}.figs > div:last-child{border-right:0}
+.figs .v{font-size:24px;font-weight:700}
+.figs .r{font-size:16px;font-weight:700;line-height:1.8}
+.dsec{padding:20px 24px 8px}
+.dt{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.dt b{font-size:14px}
+.gear{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;margin-top:8px}
+.slot{display:flex;align-items:center;gap:10px;width:calc(100% + 16px);min-width:0;padding:8px;margin:0 -8px;border:0;border-bottom:1px solid rgba(255,255,255,.06);background:none;text-align:left}
+.slot:hover,.slot.act{background:rgba(255,255,255,.05)}
+.slot.none{opacity:.45;cursor:default}.slot.none:hover{background:none}
+.ic{width:36px;height:36px;flex:none;border:1.5px solid var(--q);background-image:linear-gradient(135deg,var(--qt),rgba(10,10,12,.95) 70%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.6);overflow:hidden}
+.ic img{display:block;width:100%;height:100%;object-fit:cover}
+.slot .t{min-width:0}
+.slot .n{font-size:13px;color:var(--q)}
+.slot .s{font-size:11px;color:#6F6D68}
+.prof{display:flex;flex-direction:column;gap:10px;padding:16px 24px 4px}
+.prof .l{display:flex;justify-content:space-between;font-size:13px}
+.prof .bar{height:2px;margin-top:6px;background:rgba(255,255,255,.1)}.prof .bar span{display:block;height:100%}
+.prof .sec{font-size:12px;color:var(--dim)}
+.acts{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 24px 22px}
+.go{display:inline-flex;align-items:center;gap:12px;min-height:44px;text-decoration:none;font-size:13px}
+.go i{width:38px;height:38px;border-radius:50%;background:var(--gold);display:grid;place-items:center}
+.ul{min-height:44px;padding:0;border:0;background:none;color:var(--muted);font-size:13px;text-decoration:underline;text-underline-offset:4px}
+.note{margin:20px 24px;padding:14px 16px;border:1px solid var(--line);font-size:13px;line-height:1.7;color:var(--soft)}
 
 /* 툴팁 */
-.tip{position:fixed;z-index:80;max-width:320px;min-width:220px;background:#0B0E13;border:1px solid var(--line3);border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.55;box-shadow:0 8px 24px rgba(0,0,0,.5);pointer-events:none}
-.tip .nm2{font-size:15px;font-weight:700}
+.tip{position:fixed;z-index:80;width:270px;padding:14px 16px;background:#050506;border:1px solid rgba(255,255,255,.2);box-shadow:0 18px 40px rgba(0,0,0,.6);font-size:13px;line-height:1.6;pointer-events:none}
+.tip .t1{font-size:15px;font-weight:700}
 .tip .two{display:flex;justify-content:space-between;gap:16px}
-.tip .g{color:#1EFF00}
-.tip .y{color:#FFD100}
-.tip .gr{color:#8A93A3}
-.tip .yl{color:#FFD100}
+.tip .g{color:#1EFF00}.tip .y{color:#FFD100}.tip .q{color:var(--dim)}
 
-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--dim)}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2A3240;color:#F2EDE3;padding:10px 16px;border-radius:10px;font-size:13px;z-index:90;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:96px;padding:28px 0 40px;border-top:1px solid var(--line);font-size:12px;color:var(--faint)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:90;padding:10px 16px;background:#1D2A31;border:1px solid var(--line);font-size:13px}
 .backdrop{display:none}
-.loading{padding:80px 16px;text-align:center;color:var(--muted)}
+.loading{padding:60px 0;color:var(--muted)}
 
-@media (max-width:1180px){
-  .detail{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);max-height:none;border-radius:0;z-index:60;display:none;border-width:0 0 0 1px}
+@media (max-width:1100px){
+  .main{grid-template-columns:minmax(0,1fr)}
+  .detail{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);max-height:none;margin:0;z-index:60;display:none;background:#0B1217;border-width:0 0 0 1px}
   .detail.open{display:block}
-  .backdrop.open{display:block;position:fixed;inset:0;background:rgba(5,7,10,.6);z-index:55}
+  .backdrop.open{display:block;position:fixed;inset:0;z-index:55;background:rgba(3,6,8,.65)}
   body.lock{overflow:hidden}
 }
-@media (max-width:720px){
-  .wrap{padding:20px 16px 32px;gap:16px}
-  .brand h1{font-size:22px}
-  .brand svg{width:40px;height:40px}
-  .status .st{text-align:left}
-  .status .live{justify-content:flex-start}
-  .tile{flex:1 1 calc(50% - 8px);padding:12px 14px}
-  .tile .v{font-size:22px}
-  .comp{flex-basis:100%}
-  .search{max-width:none;flex-basis:100%}
-  .seg{margin-left:0}
-  .chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 16px 4px}
+@media (max-width:760px){
+  .wrap{padding:0 18px}
+  .nav,.live{display:none}
+  .brand img{height:40px}
+  .hero{padding:48px 0 44px}
+  .crest{display:none}
+  .comp{grid-template-columns:1fr}
+  .comp-l{flex-direction:row;align-items:baseline;justify-content:flex-start;border-right:0;padding:18px 0 0;background:none}
+  .comp-r{padding:14px 0 0}
+  .seg .n,.seg .c{display:none}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 16px;padding:14px 0 18px;font-size:13px}
+  .sec-h{font-size:38px}.sec-h.sm{font-size:32px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;gap:0 22px;margin-left:-18px;margin-right:-18px;padding:0 18px}
   .chip{flex:none}
-  .cards{padding:12px;grid-template-columns:1fr}
-  .roster{border-radius:12px}
+  .tbl{display:none}
+  .cards{display:block}
+  .card{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 12px;align-items:center;width:100%;padding:14px 0;border:0;border-bottom:1px solid var(--line2);background:none;text-align:left}
+  .card.on{background:rgba(217,178,95,.07)}
+  .card .cl{grid-row:span 2;font-size:22px;font-weight:700}
+  .card .ci{text-align:right;font-size:16px;font-weight:700}
+  .card .cs{grid-column:2 / span 2;font-size:12px;color:var(--faint)}
+  .ev{grid-template-columns:52px minmax(0,1fr);gap:4px 12px}.ev .t{grid-column:2}
+  .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pcell{padding:14px}.pcell .pv{font-size:26px}
 }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <div class="brand">
-      <svg width="52" height="52" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l16 6v12c0 11-7 18-16 22C15 40 8 33 8 22V10z" fill="#1E2530" stroke="#D4B26A" stroke-width="2"/><path d="M16 19l8 6 8-6M16 27l8 6 8-6" fill="none" stroke="#D4B26A" stroke-width="2" stroke-linejoin="round"/></svg>
-      <div style="min-width:0">
-        <h1><span id="gName">길드 현황판</span> <span id="sampleBadge" class="pill" hidden>예시 데이터</span></h1>
-        <p id="gSub"></p>
+<div class="page" id="top">
+  <img class="clouds" src="assets/clouds.webp" alt="" aria-hidden="true">
+  <div class="wrap">
+    <header class="top">
+      <div class="brand"><img src="assets/wow-forever-logo.png" alt="월드 오브 워크래프트: 포에버"><span id="brandName">Salary Thieves</span></div>
+      <nav class="nav" aria-label="섹션">
+        <a href="#top">현황</a><a href="#roster">길드원</a><a href="#updates">최근 변화</a><a href="#professions">전문기술</a>
+      </nav>
+      <div class="status">
+        <span class="live" id="live"><i></i><span id="liveText">불러오는 중</span></span>
+        <button type="button" class="pill" id="copyPage">링크 복사</button>
       </div>
-    </div>
-    <div class="status">
-      <div class="st">
-        <div class="live" id="live"><span class="dot"></span><span id="liveText">불러오는 중</span></div>
-        <div class="when num" id="whenText"></div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h1 id="title">Salary<br>Thieves.</h1>
+        <span class="sample" id="sampleBadge" hidden>예시 데이터 · 첫 자동 갱신 전</span>
       </div>
-      <button type="button" class="btn" id="copyPage">링크 복사</button>
-    </div>
-  </header>
+      <div class="crest" id="crestBox"><img id="crest" src="assets/alliance-crest.png" alt="" aria-hidden="true"></div>
+    </section>
 
-  <div id="app"><div class="loading">길드 정보를 불러오는 중입니다…</div></div>
+    <div id="app"><div class="loading">길드 정보를 불러오는 중입니다…</div></div>
 
-  <footer>
-    <span>데이터: Blizzard Battle.net API · 10레벨 이상이고 한 번 이상 접속을 종료한 캐릭터만 표시됩니다.</span>
-    <span>팬 사이트이며 Blizzard Entertainment와 관련이 없습니다.</span>
-  </footer>
+    <footer>
+      <span>데이터: Blizzard Battle.net API · 10레벨 이상이고 한 번 이상 접속을 종료한 캐릭터만 표시됩니다.</span>
+      <span>팬 사이트이며 Blizzard Entertainment와 관련이 없습니다.</span>
+    </footer>
+  </div>
 </div>
 <div class="backdrop" id="backdrop"></div>
 <div class="tip" id="tip" role="tooltip" hidden></div>
@@ -254,43 +225,45 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding
 (function () {
   'use strict';
 
+  // ---------- 표시용 사전 (API가 영어로 주는 이름을 한글로) ----------
   const CLASS_COLOR = { 1: '#C69B6D', 2: '#F48CBA', 3: '#AAD372', 4: '#FFF468', 5: '#FFFFFF', 7: '#2F8FFF', 8: '#3FC7EB', 9: '#8788EE', 11: '#FF7C0A' };
-  const CLASS_NAME = { 1: '전사', 2: '성기사', 3: '사냥꾼', 4: '도적', 5: '사제', 7: '주술사', 8: '마법사', 9: '흑마법사', 11: '드루이드' };
-  const GLYPH = {
-    1: 'M12 2.5l1.6 2.2V15h-3.2V4.7zM7.5 15h9M12 15v4.5M10.5 21h3',
-    2: 'M6 4h12v5H6zM12 9v12',
-    3: 'M7 3c6 3 6 15 0 18M7 3v18M4 12h15M16 9l3 3-3 3',
-    4: 'M18.5 5.5L9 15M18.5 5.5l-1.5 4.5M7.5 13.5l3 3M9 15l-4.5 4.5',
-    5: 'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 7.5v9M8.5 11h7',
-    7: 'M13 2L5 13h6l-1 9 8-12h-6z',
-    8: 'M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z',
-    9: 'M12 3c3 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-7 0 3 1 4 2 4 0-3 0-5 1-8z',
-    11: 'M5 19C5 10 10 5 20 4c-1 10-6 15-15 15zM5 19l8-8',
+  const CLASS_KO = { 1: '전사', 2: '성기사', 3: '사냥꾼', 4: '도적', 5: '사제', 7: '주술사', 8: '마법사', 9: '흑마법사', 11: '드루이드' };
+  const RACE_ID_KO = { 1: '인간', 2: '오크', 3: '드워프', 4: '나이트 엘프', 5: '언데드', 6: '타우렌', 7: '노움', 8: '트롤' };
+  const RACE_EN_KO = { Human: '인간', Orc: '오크', Dwarf: '드워프', 'Night Elf': '나이트 엘프', Undead: '언데드', Tauren: '타우렌', Gnome: '노움', Troll: '트롤' };
+  const PROF_KO = { Alchemy: '연금술', Blacksmithing: '대장기술', Enchanting: '마법부여', Engineering: '기계공학', Herbalism: '약초채집', Leatherworking: '가죽세공', Mining: '채광', Skinning: '무두질', Tailoring: '재봉술', Cooking: '요리', 'First Aid': '응급치료', Fishing: '낚시', Jewelcrafting: '보석세공', Inscription: '주문각인', Archaeology: '고고학' };
+  const TREE_KO = {
+    1: { Arms: '무기', Fury: '분노', Protection: '방어' }, 2: { Holy: '신성', Protection: '보호', Retribution: '징벌' },
+    3: { 'Beast Mastery': '야수', Marksmanship: '사격', Survival: '생존' }, 4: { Assassination: '암살', Combat: '전투', Subtlety: '잠행' },
+    5: { Discipline: '수양', Holy: '신성', Shadow: '암흑' }, 7: { Elemental: '정기', Enhancement: '고양', Restoration: '복원' },
+    8: { Arcane: '비전', Fire: '화염', Frost: '냉기' }, 9: { Affliction: '고통', Demonology: '악마', Destruction: '파괴' },
+    11: { Balance: '조화', 'Feral Combat': '야성 전투', Feral: '야성', Restoration: '회복' },
   };
-  const Q = { POOR: '#9D9D9D', COMMON: '#E8E6E1', UNCOMMON: '#1EFF00', RARE: '#4A9EFF', EPIC: '#B76CF5', LEGENDARY: '#FF8000', ARTIFACT: '#E6CC80', HEIRLOOM: '#00CCFF' };
-  const QNAME = { POOR: '하급', COMMON: '일반', UNCOMMON: '고급', RARE: '희귀', EPIC: '영웅', LEGENDARY: '전설' };
-  const SLOT_NAME = { HEAD: '머리', NECK: '목', SHOULDER: '어깨', BACK: '등', CHEST: '가슴', SHIRT: '속옷', TABARD: '휘장', WRIST: '손목', HANDS: '손', WAIST: '허리', LEGS: '다리', FEET: '발', FINGER_1: '손가락', FINGER_2: '손가락', TRINKET_1: '장신구', TRINKET_2: '장신구', MAIN_HAND: '주장비', OFF_HAND: '보조장비', RANGED: '원거리' };
+  const SLOT_KO = { HEAD: '머리', NECK: '목', SHOULDER: '어깨', BACK: '등', CHEST: '가슴', SHIRT: '속옷', TABARD: '휘장', WRIST: '손목', HANDS: '손', WAIST: '허리', LEGS: '다리', FEET: '발', FINGER_1: '손가락', FINGER_2: '손가락', TRINKET_1: '장신구', TRINKET_2: '장신구', MAIN_HAND: '주장비', OFF_HAND: '보조장비', RANGED: '원거리' };
   const ARMOR = ['HEAD', 'NECK', 'SHOULDER', 'BACK', 'CHEST', 'WRIST', 'HANDS', 'WAIST', 'LEGS', 'FEET', 'FINGER_1', 'FINGER_2', 'TRINKET_1', 'TRINKET_2'];
   const WEAPONS = ['MAIN_HAND', 'OFF_HAND', 'RANGED'];
-  const LEVELS = [['all', '전체'], ['max', '만렙'], ['50', '50–59'], ['40', '40–49'], ['30', '30–39'], ['10', '10–29']];
-  const SORTS = [['level', '레벨 높은 순'], ['ilvl', '아이템 레벨 순'], ['login', '최근 접속 순'], ['rank', '길드 등급 순'], ['name', '이름 순']];
+  const Q = { POOR: '#9D9D9D', COMMON: '#E8E6E1', UNCOMMON: '#1EFF00', RARE: '#4A9EFF', EPIC: '#B76CF5', LEGENDARY: '#FF8000', ARTIFACT: '#E6CC80', HEIRLOOM: '#00CCFF' };
+  const RANK_COLOR = ['#D9B25F', '#E6CF9C', '#C9C6BE', '#A9A69E'];
 
   let D = null, EV = [], gearIndex = [];
-  const S = { q: '', level: 'all', prof: 'all', sort: 'level', cls: null, hideAlts: false, view: null, sel: null, evMore: false, rq: '' };
-  try { S.view = localStorage.getItem('roster.view'); } catch (e) {}
+  const S = { cls: null, prof: null, sel: null, evMore: false };
   const $ = (id) => document.getElementById(id);
   const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const narrow = () => window.matchMedia('(max-width:1180px)').matches;
+  const narrow = () => window.matchMedia('(max-width:1100px)').matches;
 
-  const maxLv = () => (D && D.site && D.site.maxLevel) || 60;
-  const capLv = () => (D && D.site && D.site.professionCap) || 300;
-  const color = (m) => CLASS_COLOR[m.classId] || '#C7CDD6';
-  const cname = (m) => m.className || (D.classes[m.classId] && D.classes[m.classId].name) || CLASS_NAME[m.classId] || '알 수 없음';
+  const maxLv = () => (D.site && D.site.maxLevel) || 60;
+  const cap = () => (D.site && D.site.professionCap) || 300;
+  const color = (m) => CLASS_COLOR[m.classId] || '#C9C6BE';
+  const cname = (m) => CLASS_KO[m.classId] || m.className || '알 수 없음';
+  const race = (m) => RACE_ID_KO[m.raceId] || RACE_EN_KO[m.race] || m.race || '';
+  const pko = (n) => PROF_KO[n] || n;
+  const tko = (m, n) => (TREE_KO[m.classId] && TREE_KO[m.classId][n]) || n;
   const rankName = (r) => (r == null ? '' : (D.site.rankNames && D.site.rankNames[r]) || r + '등급');
+  const rankColor = (r) => RANK_COLOR[Math.min(r == null ? 9 : r, 4)] || '#8E8C86';
   const ilvl = (m) => (m.ilvl ? Math.round(m.ilvl) : null);
-  const profs = (m) => (m.professions && m.professions.primary) || [];
-  const secs = (m) => (m.professions && m.professions.secondary) || [];
+  const profs = (m) => ((m.professions && m.professions.primary) || []).map((p) => Object.assign({}, p, { name: pko(p.name) }));
+  const secs = (m) => ((m.professions && m.professions.secondary) || []).map((p) => Object.assign({}, p, { name: pko(p.name) }));
   const byslug = (s) => D.members.find((m) => m.slug === s);
+  const fullName = (m) => esc(m.name) + (m.surname ? ' ' + esc(m.surname) : '');
 
   function rel(t) {
     if (!t) return '';
@@ -302,21 +275,8 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding
     const dt = new Date(t);
     return (dt.getMonth() + 1) + '월 ' + dt.getDate() + '일';
   }
-  function fmtTime(t) {
-    const d = new Date(t);
-    return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
-  }
-
-  function badge(m, size) {
-    const c = color(m);
-    const ci = D.classes[m.classId] && D.classes[m.classId].icon;
-    const st = 'width:' + size + 'px;height:' + size + 'px;background:' + c + '22;border:' + (size > 40 ? 2 : 1.5) + 'px solid ' + c;
-    if (ci) return '<span class="badge" style="' + st + '"><img src="' + esc(ci) + '" alt="" loading="lazy"></span>';
-    const g = GLYPH[m.classId] || 'M12 4v16M4 12h16';
-    const s = Math.round(size * 0.53);
-    return '<span class="badge" style="' + st + '"><svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" aria-hidden="true"><path d="' + g + '" fill="none" stroke="' + c + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
-  }
-  const glyph = (id, size) => '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" aria-hidden="true"><path d="' + (GLYPH[id] || 'M12 4v16M4 12h16') + '" fill="none" stroke="' + (CLASS_COLOR[id] || '#C7CDD6') + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const mmdd = (t) => { const d = new Date(t); return String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0'); };
+  const fmt = (t) => { const d = new Date(t); return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
 
   // ---------- 데이터 ----------
   async function load(first) {
@@ -329,309 +289,222 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding
       D = g; EV = e.events || [];
       let linked = false;
       if (first) {
-        const h = new URLSearchParams(location.hash.slice(1));
-        if (h.get('c')) { S.sel = h.get('c'); linked = true; }
-        if (!S.view) S.view = window.matchMedia('(max-width:720px)').matches ? 'card' : 'table';
+        const c = new URLSearchParams(location.hash.slice(1)).get('c');
+        if (c) { S.sel = c; linked = true; }
       }
       const wasOpen = !first && $('detail') && $('detail').classList.contains('open');
       render();
       if ((linked && byslug(S.sel) && narrow()) || wasOpen) openSheet();
     } catch (err) {
-      if (first) $('app').innerHTML = '<div class="card empty">길드 정보를 불러오지 못했습니다 (' + esc(err.message) + ').<br>data/guild.json 파일이 있는지 확인하세요. 파일을 직접 열었다면 웹 서버나 GitHub Pages 주소로 접속해야 합니다.</div>';
+      if (first) $('app').innerHTML = '<div class="loading">길드 정보를 불러오지 못했습니다 (' + esc(err.message) + '). data/guild.json 파일이 있는지, GitHub Pages 주소로 열었는지 확인하세요.</div>';
     }
+  }
+
+  function sorted(ms) {
+    return ms.slice().sort((a, b) => (b.level || 0) - (a.level || 0) || (b.ilvl || 0) - (a.ilvl || 0) || String(a.name).localeCompare(String(b.name), 'ko'));
+  }
+  function filtered() {
+    return sorted(D.members.filter((m) => (S.cls == null || m.classId === S.cls) && (!S.prof || profs(m).concat(secs(m)).some((p) => p.name === S.prof))));
   }
 
   // ---------- 화면 ----------
   function render() {
-    document.title = D.site.title || (D.site.guildName + ' 길드 현황판');
-    $('gName').textContent = D.site.guildName || '길드';
+    const name = D.site.guildName || 'Guild';
+    document.title = D.site.title || name + ' 길드 현황판';
+    $('brandName').textContent = name;
+    $('title').innerHTML = name.trim().split(/\s+/).map(esc).join('<br>') + '.';
     $('sampleBadge').hidden = !D.sample;
-    $('gSub').textContent = ['와우 포에버', D.site.region, D.site.ruleset ? D.site.ruleset + ' 규칙' : '', D.site.faction].filter(Boolean).join(' · ');
+    const horde = /horde|호드/i.test(D.site.faction || '');
+    $('crestBox').hidden = horde;
     const hrs = D.site.refreshHours || 3;
     const late = !D.sample && Date.now() - Date.parse(D.updatedAt) > (hrs * 2 + 1) * 3600e3;
     $('live').classList.toggle('late', late);
-    $('liveText').textContent = D.sample ? '예시 데이터 · 첫 자동 갱신 전' : late ? '갱신 지연 · 자동 갱신 확인 필요' : '자동 갱신 · ' + hrs + '시간마다';
-    $('whenText').textContent = D.updatedAt ? '마지막 갱신 ' + fmtTime(D.updatedAt) + ' (' + rel(D.updatedAt) + ')' : '';
+    $('liveText').textContent = late ? '갱신 지연' : '자동 갱신 · ' + hrs + '시간마다';
+    $('live').title = D.updatedAt ? '마지막 갱신 ' + fmt(D.updatedAt) : '';
 
     if (!S.sel || !byslug(S.sel)) {
-      const first = sorted(D.members.filter((m) => !m.private))[0] || D.members[0];
-      S.sel = first ? first.slug : null;
+      const f = sorted(D.members.filter((m) => !m.private))[0] || D.members[0];
+      S.sel = f ? f.slug : null;
     }
-    $('app').innerHTML =
-      '<div style="display:flex;flex-direction:column;gap:24px">' +
-      statsHTML() + toolsHTML() +
-      '<div class="main"><div class="content">' + rosterHTML() + lowerHTML() + '</div>' +
-      '<aside class="detail card" id="detail" tabindex="-1" aria-label="선택한 캐릭터 상세">' + detailHTML() + '</aside></div></div>';
+    $('app').innerHTML = compHTML() +
+      '<section id="roster" aria-label="길드원"><h2 class="sec-h">길드원.</h2><div class="chips" id="chips" role="group" aria-label="직업 필터">' + chipsHTML() + '</div>' +
+      '<div class="main"><div class="left"><div id="list">' + listHTML() + '</div>' + updatesHTML() + profsHTML() + '</div>' +
+      '<aside class="detail" id="detail" tabindex="-1" aria-label="선택한 캐릭터 상세">' + detailHTML() + '</aside></div></section>';
     bind();
+    syncCrest();
   }
 
-  function statsHTML() {
-    const ms = D.members, n = ms.length;
-    const pub = ms.filter((m) => !m.private);
-    const max = ms.filter((m) => m.level >= maxLv());
-    const avgLv = n ? (ms.reduce((s, m) => s + (m.level || 0), 0) / n).toFixed(1) : '–';
-    const maxPub = max.filter((m) => m.ilvl);
-    const ilPool = maxPub.length ? maxPub : pub.filter((m) => m.ilvl);
-    const avgIl = ilPool.length ? Math.round(ilPool.reduce((s, m) => s + m.ilvl, 0) / ilPool.length) : '–';
-    const priv = n - pub.length;
-    const counts = {};
-    ms.forEach((m) => { counts[m.classId] = (counts[m.classId] || 0) + 1; });
-    const cls = Object.keys(counts).map(Number).sort((a, b) => counts[b] - counts[a]);
-    const nm = (id) => (D.classes[id] && D.classes[id].name) || CLASS_NAME[id] || '기타';
-    return '<section class="stats" aria-label="길드 요약">' +
-      tile('길드원', n + '<small> 명</small>', priv ? '정보 비공개 ' + priv + '명 포함' : '레벨 10 이상 캐릭터') +
-      tile('만렙(' + maxLv() + ')', max.length + '<small> 명</small>', n ? Math.round((max.length / n) * 100) + '%' : '') +
-      tile('평균 레벨', avgLv, '전체 길드원 기준') +
-      tile('평균 아이템 레벨', avgIl, maxPub.length ? '만렙 기준' : '공개 캐릭터 기준') +
-      '<div class="card tile comp"><div class="k">직업 구성</div><div class="bar">' +
-      cls.map((id) => '<span title="' + esc(nm(id)) + ' ' + counts[id] + '명" style="flex:' + counts[id] + ';background:' + (CLASS_COLOR[id] || '#888') + '"></span>').join('') +
-      '</div><div class="legend">' +
-      cls.map((id) => '<span><i style="background:' + (CLASS_COLOR[id] || '#888') + '"></i>' + esc(nm(id)) + ' <b class="num">' + counts[id] + '</b></span>').join('') +
-      '</div></div></section>';
-  }
-  const tile = (k, v, s) => '<div class="card tile"><div class="k">' + k + '</div><div class="v num">' + v + '</div><div class="s">' + esc(s) + '</div></div>';
-
-  function allProfNames() {
-    const set = new Set();
-    D.members.forEach((m) => { profs(m).forEach((p) => set.add(p.name)); secs(m).forEach((p) => set.add(p.name)); });
-    return [...set].sort((a, b) => a.localeCompare(b, 'ko'));
+  function syncCrest() {
+    const h = $('title').offsetHeight;
+    if (h) $('crest').style.height = h + 'px';
   }
 
-  function toolsHTML() {
-    const counts = {};
-    D.members.forEach((m) => { counts[m.classId] = (counts[m.classId] || 0) + 1; });
-    const ids = Object.keys(counts).map(Number).sort((a, b) => a - b);
-    const hasAlts = D.members.some((m) => m.main);
-    const opt = (list, cur) => list.map(([v, t]) => '<option value="' + esc(v) + '"' + (v === cur ? ' selected' : '') + '>' + esc(t) + '</option>').join('');
-    return '<div class="tools"><div class="row">' +
-      '<label class="search"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14zM16.5 16.5L21 21" fill="none" stroke="#9AA3B2" stroke-width="2" stroke-linecap="round"/></svg>' +
-      '<input id="q" type="search" placeholder="캐릭터 이름 검색" aria-label="캐릭터 이름 검색" value="' + esc(S.q) + '"></label>' +
-      '<label class="sel">레벨<select id="fLevel">' + opt(LEVELS, S.level) + '</select></label>' +
-      '<label class="sel">전문기술<select id="fProf">' + opt([['all', '전체']].concat(allProfNames().map((p) => [p, p])), S.prof) + '</select></label>' +
-      '<label class="sel">정렬<select id="fSort">' + opt(SORTS, S.sort) + '</select></label>' +
-      (hasAlts ? '<label class="check"><input type="checkbox" id="fAlts"' + (S.hideAlts ? ' checked' : '') + '>부캐 숨기기</label>' : '') +
-      '<div class="seg" role="group" aria-label="보기 방식"><button type="button" data-view="table" aria-pressed="' + (S.view === 'table') + '">표</button><button type="button" data-view="card" aria-pressed="' + (S.view === 'card') + '">카드</button></div>' +
-      '</div><div class="chips" role="group" aria-label="직업 필터">' +
-      '<button type="button" class="chip" data-cls="" aria-pressed="' + (S.cls == null) + '">전체 직업 <span class="cnt num">' + D.members.length + '</span></button>' +
-      ids.map((id) => '<button type="button" class="chip" data-cls="' + id + '" aria-pressed="' + (S.cls === id) + '">' + glyph(id, 16) + esc((D.classes[id] && D.classes[id].name) || CLASS_NAME[id] || '기타') + ' <span class="cnt num">' + counts[id] + '</span></button>').join('') +
-      '</div></div>';
+  function classCounts() {
+    const c = {};
+    D.members.forEach((m) => { c[m.classId] = (c[m.classId] || 0) + 1; });
+    return Object.keys(c).map(Number).sort((a, b) => c[b] - c[a] || a - b).map((id) => ({ id, n: c[id] }));
   }
 
-  function sorted(ms) {
-    const s = S.sort;
-    const cmp = {
-      level: (a, b) => (b.level || 0) - (a.level || 0) || (b.ilvl || 0) - (a.ilvl || 0),
-      ilvl: (a, b) => (b.ilvl || 0) - (a.ilvl || 0) || (b.level || 0) - (a.level || 0),
-      login: (a, b) => (b.lastLogin || 0) - (a.lastLogin || 0),
-      rank: (a, b) => (a.rank ?? 99) - (b.rank ?? 99) || (b.level || 0) - (a.level || 0),
-      name: (a, b) => String(a.name).localeCompare(String(b.name), 'ko'),
-    }[s];
-    return ms.slice().sort(cmp);
+  function compHTML() {
+    const cc = classCounts(), total = D.members.length;
+    const nm = (id) => CLASS_KO[id] || (D.classes[id] && D.classes[id].name) || '기타';
+    return '<section class="comp" aria-label="직업 구성"><div class="comp-l"><div class="lbl">직업 구성</div><div><b class="mn">' + total + '</b><span> 명 · ' + cc.length + '개 직업</span></div></div>' +
+      '<div><div class="comp-r">' + cc.map((c) => '<div class="seg" style="flex:' + c.n + '"><i style="background:' + (CLASS_COLOR[c.id] || '#888') + '"></i><div class="n ell" style="color:' + (CLASS_COLOR[c.id] || '#ccc') + '">' + esc(nm(c.id)) + '</div><div class="c mn"><b>' + c.n + '</b> · ' + Math.round((c.n / total) * 100) + '%</div></div>').join('') + '</div>' +
+      '<div class="legend">' + cc.map((c) => '<span style="color:' + (CLASS_COLOR[c.id] || '#ccc') + '">' + esc(nm(c.id)) + ' <span class="mn" style="color:var(--dim)">' + c.n + '</span></span>').join('') + '</div></div></section>';
   }
 
-  function filtered() {
-    const q = S.q.trim().toLowerCase();
-    let ms = D.members.filter((m) => {
-      if (q && !((m.name || '') + ' ' + (m.surname || '')).toLowerCase().includes(q)) return false;
-      if (S.cls != null && m.classId !== S.cls) return false;
-      if (S.hideAlts && m.main) return false;
-      const lv = m.level || 0;
-      if (S.level === 'max' && lv < maxLv()) return false;
-      if (['50', '40', '30'].includes(S.level) && (lv < +S.level || lv > +S.level + 9 || lv >= maxLv())) return false;
-      if (S.level === '10' && (lv < 10 || lv > 29)) return false;
-      if (S.prof !== 'all' && !profs(m).concat(secs(m)).some((p) => p.name === S.prof)) return false;
-      return true;
+  function chipsHTML() {
+    let h = '<button type="button" class="chip" data-cls="" aria-pressed="' + (S.cls == null) + '">전체 <span class="n mn">' + D.members.length + '</span></button>';
+    classCounts().forEach((c) => {
+      h += '<button type="button" class="chip" data-cls="' + c.id + '" aria-pressed="' + (S.cls === c.id) + '" style="color:' + (CLASS_COLOR[c.id] || '#ccc') + '">' + esc(CLASS_KO[c.id] || '기타') + ' <span class="n mn">' + c.n + '</span></button>';
     });
-    return sorted(ms);
+    if (S.prof) h += '<button type="button" class="chip clear" id="clearProf">전문기술: ' + esc(S.prof) + ' ✕</button>';
+    return h;
   }
 
-  function profChips(m) {
-    if (m.private) return '<span class="pc">정보 비공개</span>';
+  function profText(m) {
+    if (m.private) return '<span class="sub">정보 비공개</span>';
     const ps = profs(m);
     if (!ps.length) return '<span class="sub">—</span>';
-    return '<div class="pchips">' + ps.map((p) => '<span class="pc' + (p.skill >= capLv() ? ' cap' : '') + '">' + esc(p.name) + ' <b class="num">' + esc(p.skill ?? '') + '</b></span>').join('') + '</div>';
+    return ps.map((p) => esc(p.name) + ' <b class="mn" style="color:' + (p.skill >= cap() ? 'var(--gold)' : 'var(--ink)') + '">' + esc(p.skill == null ? '' : p.skill) + '</b>').join('<span class="sep"> / </span>');
   }
-
   function tags(m) {
-    let t = '';
-    if (m.main) t += '<span class="tag">부캐</span>';
-    if (m.stale) t += '<span class="tag warn" title="이번 갱신에서 정보를 받지 못해 이전 정보를 표시합니다">이전 정보</span>';
-    return t;
+    return (m.main ? '<span class="tag">부캐</span>' : '') + (m.stale ? '<span class="tag warn" title="이번 갱신에서 정보를 받지 못해 이전 정보를 표시합니다">이전 정보</span>' : '');
+  }
+  function specText(m) {
+    return m.talents && m.talents.points ? esc(tko(m, m.talents.name || '')) + ' <span class="pts mn">' + esc(m.talents.points) + '</span>' : '<span class="sub">—</span>';
   }
 
-  function rosterHTML() {
+  function listHTML() {
     const ms = filtered();
-    const head = '<div class="roster-head"><h2 class="h2">길드원 <span class="num" style="font-weight:400;color:var(--muted)">' + ms.length + (ms.length !== D.members.length ? ' / ' + D.members.length : '') + '명</span></h2><span class="hint">' + (narrow() ? '누르면 장비와 전문기술이 열립니다' : '행을 누르면 오른쪽에 장비와 전문기술이 열립니다') + '</span></div>';
-    if (!ms.length) return '<section class="card roster">' + head + '<div class="empty">조건에 맞는 길드원이 없습니다.</div></section>';
-    let body;
-    if (S.view === 'card') {
-      body = '<div class="cards">' + ms.map((m) => {
-        const il = ilvl(m);
-        return '<button type="button" class="mcard' + (m.slug === S.sel ? ' on' : '') + '" data-slug="' + esc(m.slug) + '">' +
-          '<span class="top1">' + badge(m, 40) + '<span style="min-width:0"><span class="nm ell" style="display:block;color:' + color(m) + '">' + esc(m.name) + ' <span class="sur">' + esc(m.surname) + '</span>' + tags(m) + '</span>' +
-          '<span class="sub" style="display:block">' + esc([m.level, (m.race ? m.race + ' ' : '') + cname(m), m.talents && m.talents.name, rankName(m.rank)].filter(Boolean).join(' · ')) + '</span></span>' +
-          '<span class="il">' + (il ? '<b class="num">' + il + '</b><span>아이템 레벨</span>' : '') + '</span></span>' +
-          '<span class="bot">' + profChips(m) + '<span class="when">' + esc(rel(m.lastLogin)) + '</span></span></button>';
-      }).join('') + '</div>';
-    } else {
-      body = '<div class="tblbox"><table><thead><tr><th>캐릭터</th><th>레벨</th><th>특성</th><th>아이템 레벨</th><th>전문기술</th><th>길드 등급</th><th>최근 접속</th></tr></thead><tbody>' +
-        ms.map((m) => {
-          const c = color(m), pct = Math.min(100, Math.round(((m.level || 0) / maxLv()) * 100));
-          return '<tr data-slug="' + esc(m.slug) + '" class="' + (m.slug === S.sel ? 'on' : '') + '">' +
-            '<td><div class="who">' + badge(m, 34) + '<div><button type="button" class="nm" style="color:' + c + '">' + esc(m.name) + ' <span class="sur">' + esc(m.surname) + '</span></button>' + tags(m) +
-            '<div class="sub">' + esc((m.race ? m.race + ' ' : '') + cname(m)) + '</div></div></div></td>' +
-            '<td><div class="lv"><b class="num">' + esc(m.level ?? '') + '</b><span class="lvbar"><span style="width:' + pct + '%;background:' + c + '"></span></span></div></td>' +
-            '<td class="soft">' + (m.talents && m.talents.points ? esc(m.talents.name || '') + ' <span class="pts num">' + esc(m.talents.points) + '</span>' : '<span class="sub">—</span>') + '</td>' +
-            '<td class="num" style="font-weight:700">' + (ilvl(m) ?? '<span class="sub">—</span>') + '</td>' +
-            '<td>' + profChips(m) + '</td>' +
-            '<td class="soft">' + esc(rankName(m.rank)) + '</td>' +
-            '<td class="sub" style="font-size:13px">' + esc(rel(m.lastLogin)) + '</td></tr>';
-        }).join('') + '</tbody></table></div>';
-    }
-    return '<section class="card roster" aria-label="길드원 목록">' + head + body + '</section>';
+    if (!ms.length) return '<div class="empty">조건에 맞는 길드원이 없습니다.</div>';
+    const rows = ms.map((m) => {
+      const c = color(m), pct = Math.min(100, Math.round(((m.level || 0) / maxLv()) * 100));
+      return '<tr data-slug="' + esc(m.slug) + '"' + (m.slug === S.sel ? ' class="on"' : '') + '>' +
+        '<td><div class="lvn mn">' + esc(m.level == null ? '' : m.level) + '</div><div class="lvb"><span style="width:' + pct + '%;background:' + c + '"></span></div></td>' +
+        '<td><button type="button" class="who" style="color:' + c + '">' + fullName(m) + '</button>' + tags(m) + '<div class="sub">' + esc((race(m) ? race(m) + ' ' : '') + cname(m)) + '</div></td>' +
+        '<td class="rk" style="color:' + rankColor(m.rank) + '">' + esc(rankName(m.rank)) + '</td>' +
+        '<td class="spec">' + specText(m) + '</td>' +
+        '<td class="il mn">' + (ilvl(m) == null ? '<span class="sub">—</span>' : ilvl(m)) + '</td>' +
+        '<td class="pf">' + profText(m) + '</td>' +
+        '<td class="when">' + esc(rel(m.lastLogin)) + '</td></tr>';
+    }).join('');
+    const cards = ms.map((m) => '<button type="button" class="card' + (m.slug === S.sel ? ' on' : '') + '" data-slug="' + esc(m.slug) + '">' +
+      '<span class="cl mn">' + esc(m.level == null ? '' : m.level) + '</span>' +
+      '<span class="ell" style="font-size:15px;font-weight:600;color:' + color(m) + '">' + fullName(m) + '</span>' +
+      '<span class="ci mn">' + (ilvl(m) == null ? '' : ilvl(m)) + '</span>' +
+      '<span class="cs">' + esc([race(m) + ' ' + cname(m), rankName(m.rank), m.talents && m.talents.name ? tko(m, m.talents.name) : ''].filter((x) => x && x.trim()).join(' · ')) + '</span></button>').join('');
+    return '<table class="tbl"><thead><tr><th>레벨</th><th>캐릭터</th><th>등급</th><th>특성</th><th>아이템 레벨</th><th>전문기술</th><th style="text-align:right">최근 접속</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<div class="cards">' + cards + '</div>';
   }
 
-  function lowerHTML() {
-    // 전문기술 현황
-    const agg = {};
-    const sec = {};
+  function updatesHTML() {
+    const list = EV.slice(0, S.evMore ? 40 : 10);
+    const what = (e) => ({
+      join: '길드 합류', leave: '길드 탈퇴', max: e.to + '레벨 달성', level: '레벨 ' + e.from + ' → ' + e.to,
+      ilvl: '아이템 레벨 ' + e.from + ' → ' + e.to, prof: pko(e.prof || '') + ' ' + (e.to || '') + ' 달성',
+      rank: '등급 ' + rankName(e.from) + ' → ' + rankName(e.to),
+    }[e.t] || e.t);
+    let h = '<section id="updates" aria-label="최근 변화"><h2 class="sec-h sm">최근 변화.</h2><div class="feed">';
+    h += list.length ? list.map((e) => '<div class="ev"><span class="d mn">' + mmdd(e.at) + '</span><span class="w" style="color:' + (CLASS_COLOR[e.classId] || '#C9C6BE') + '">' + esc(e.name) + (e.surname ? ' ' + esc(e.surname) : '') + '</span><span class="t">' + esc(what(e)) + '</span></div>').join('')
+      : '<div class="ev"><span class="t" style="grid-column:1 / -1">' + (D.sample ? '자동 갱신이 시작되면 레벨업·가입·전문기술 달성이 여기에 쌓입니다.' : '아직 기록된 변화가 없습니다. 다음 갱신부터 쌓입니다.') + '</span></div>';
+    h += '</div>';
+    if (EV.length > 10) h += '<button type="button" class="more" id="evMore">' + (S.evMore ? '접기' : '더 보기') + '</button>';
+    return h + '</section>';
+  }
+
+  function profsHTML() {
+    const agg = {}, sec = {};
     D.members.forEach((m) => {
-      profs(m).forEach((p) => { const a = (agg[p.name] ||= { n: 0, cap: 0 }); a.n++; if (p.skill >= capLv()) a.cap++; });
+      profs(m).forEach((p) => { const a = (agg[p.name] = agg[p.name] || { n: 0, c: 0 }); a.n++; if (p.skill >= cap()) a.c++; });
       secs(m).forEach((p) => { sec[p.name] = (sec[p.name] || 0) + 1; });
     });
     const names = Object.keys(agg).sort((a, b) => agg[b].n - agg[a].n || a.localeCompare(b, 'ko'));
-    const recipes = recipeIndex();
-    let html = '<div class="lower"><section class="card profsum" aria-label="길드 전문기술 현황"><div class="dtitle"><h2 class="h2">길드 전문기술 현황</h2><span class="hint">배운 인원 · 숙련 ' + capLv() + ' 인원</span></div>';
-    html += names.length ? '<div class="ptiles">' + names.map((n) => '<button type="button" class="ptile" data-prof="' + esc(n) + '"><span class="soft">' + esc(n) + '</span><span class="c num"><b>' + agg[n].n + '명</b> <em>· ' + agg[n].cap + '</em></span></button>').join('') + '</div>' : '<div class="hint">전문기술 정보가 아직 없습니다.</div>';
-    const secNames = Object.keys(sec);
-    if (secNames.length) html += '<div class="hint" style="font-size:13px;color:var(--muted)">보조 기술 — ' + secNames.map((n) => esc(n) + ' ' + sec[n] + '명').join(' · ') + '</div>';
-    if (recipes.size) {
-      html += '<div class="recipe"><label class="search" style="max-width:none"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14zM16.5 16.5L21 21" fill="none" stroke="#9AA3B2" stroke-width="2" stroke-linecap="round"/></svg><input id="rq" type="search" placeholder="누가 만들 수 있나요? 제작법 이름으로 검색" aria-label="제작법 검색" value="' + esc(S.rq) + '"></label><div class="rres" id="rres">' + recipeResults(recipes) + '</div></div>';
-    }
-    html += '</section>';
-    // 최근 변화
-    const list = EV.slice(0, S.evMore ? 40 : 10);
-    html += '<section class="card feed" aria-label="최근 변화"><div class="dtitle"><h2 class="h2">최근 변화</h2><span class="hint">갱신 기록 비교</span></div>';
-    html += list.length ? list.map(evHTML).join('') : '<div class="hint">' + (D.sample ? '자동 갱신이 시작되면 레벨업·가입·전문기술 달성이 여기에 쌓입니다.' : '아직 기록된 변화가 없습니다. 다음 갱신부터 쌓입니다.') + '</div>';
-    if (EV.length > 10) html += '<button type="button" class="more" id="evMore">' + (S.evMore ? '접기' : '더 보기') + '</button>';
-    html += '</section></div>';
-    return html;
+    let h = '<section id="professions" aria-label="전문기술"><div class="ph"><h2 class="sec-h sm">전문기술.</h2><span>배운 인원 · 숙련 ' + cap() + ' 인원 · 누르면 목록 필터</span></div>';
+    h += names.length ? '<div class="pgrid">' + names.map((n) => '<button type="button" class="pcell" data-prof="' + esc(n) + '" aria-pressed="' + (S.prof === n) + '"><span><span class="pn" style="display:block">' + esc(n) + '</span><span class="pc mn" style="display:block">숙련 ' + cap() + ' · ' + agg[n].c + '명</span></span><span class="pv mn">' + agg[n].n + '<small> 명</small></span></button>').join('') + '</div>'
+      : '<div class="secline">전문기술 정보가 아직 없습니다.</div>';
+    const sn = Object.keys(sec);
+    if (sn.length) h += '<div class="secline">보조 기술 — ' + sn.map((n) => esc(n) + ' ' + sec[n] + '명').join(' · ') + '</div>';
+    return h + '</section>';
   }
 
-  function evHTML(e) {
-    const what = {
-      join: '길드 합류', leave: '길드 탈퇴', max: e.to + '레벨 달성', level: '레벨 ' + e.from + ' → ' + e.to,
-      ilvl: '아이템 레벨 ' + e.from + ' → ' + e.to, prof: (e.prof || '') + ' ' + (e.to || '') + ' 달성',
-      rank: '등급 ' + rankName(e.from) + ' → ' + rankName(e.to),
-    }[e.t] || e.t;
-    return '<div class="ev"><span><b style="color:' + (CLASS_COLOR[e.classId] || '#C7CDD6') + '">' + esc(e.name) + '</b> <span class="soft">' + esc(what) + '</span></span><span class="w">' + esc(rel(e.at)) + '</span></div>';
-  }
-
-  function recipeIndex() {
-    const idx = new Map();
-    D.members.forEach((m) => profs(m).concat(secs(m)).forEach((p) => (p.recipes || []).forEach((r) => {
-      if (!idx.has(r)) idx.set(r, []);
-      idx.get(r).push(m);
-    })));
-    return idx;
-  }
-  function recipeResults(idx) {
-    const q = S.rq.trim().toLowerCase();
-    if (!q) return '<span class="hint">예: 물약, 가방, 마법부여 이름 일부</span>';
-    const hits = [...idx.keys()].filter((r) => r.toLowerCase().includes(q)).slice(0, 12);
-    if (!hits.length) return '<span class="hint">일치하는 제작법이 없습니다.</span>';
-    return hits.map((r) => '<div class="r"><span>' + esc(r) + '</span>' + idx.get(r).map((m) => '<button type="button" class="linkbtn" data-slug="' + esc(m.slug) + '" style="color:' + color(m) + '">' + esc(m.name) + '</button>').join('') + '</div>').join('');
-  }
-
-  // ---------- 상세 ----------
   function detailHTML() {
     const m = S.sel && byslug(S.sel);
-    if (!m) return '<div class="dsec"><div class="hint">왼쪽 목록에서 캐릭터를 고르세요.</div></div>';
-    const c = color(m);
-    const main = m.main && byslug(m.main);
-    let h = '<div class="dhead" style="background:' + c + '14">' +
-      (m.avatar ? '<span class="badge" style="width:52px;height:52px;border:2px solid ' + c + '"><img src="' + esc(m.avatar) + '" alt=""></span>' : badge(m, 52)) +
-      '<div class="t"><div class="n" style="color:' + c + '">' + esc(m.name) + ' <span class="sur" style="color:var(--soft)">' + esc(m.surname) + '</span></div>' +
-      '<div class="soft" style="font-size:13px">' + esc([m.level, (m.race ? m.race + ' ' : '') + cname(m)].filter(Boolean).join(' ')) + (m.talents && m.talents.points ? ' · ' + esc(m.talents.name) + ' ' + esc(m.talents.points) : '') + '</div>' +
-      '<div class="chips2">' + (m.rank != null ? '<span class="g">' + esc(rankName(m.rank)) + '</span>' : '') +
-      (ilvl(m) ? '<span class="num">아이템 레벨 ' + ilvl(m) + '</span>' : '') +
-      (main ? '<span>본캐 ' + esc(main.name) + '</span>' : '') +
-      (m.lastLogin ? '<span>접속 ' + esc(rel(m.lastLogin)) + '</span>' : '') + '</div></div>' +
-      '<button type="button" class="x" id="closeDetail" aria-label="상세 닫기"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#9AA3B2" stroke-width="2" stroke-linecap="round"/></svg></button></div>';
+    if (!m) return '<div class="note">목록에서 캐릭터를 고르세요.</div>';
+    const c = color(m), main = m.main && byslug(m.main);
+    let h = '<div class="dh"><div class="row"><span class="lbl">캐릭터 상세</span><button type="button" class="x" id="closeDetail" aria-label="상세 닫기"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#8E8C86" stroke-width="2" stroke-linecap="round"/></svg></button></div>' +
+      '<div class="dn" style="color:' + c + '">' + fullName(m) + '</div>' +
+      '<div class="dm">' + esc((race(m) ? race(m) + ' ' : '') + cname(m)) + (m.talents && m.talents.points ? ' · ' + esc(tko(m, m.talents.name || '')) + ' ' + esc(m.talents.points) : '') + (main ? ' · 본캐 ' + fullName(main) : '') + '</div></div>' +
+      '<div class="figs"><div><div class="lbl">레벨</div><div class="v mn">' + esc(m.level == null ? '–' : m.level) + '</div></div>' +
+      '<div><div class="lbl">아이템 레벨</div><div class="v mn">' + (ilvl(m) == null ? '–' : ilvl(m)) + '</div></div>' +
+      '<div><div class="lbl">길드 등급</div><div class="r" style="color:' + rankColor(m.rank) + '">' + esc(rankName(m.rank) || '–') + '</div></div></div>';
 
     if (m.private) {
-      h += '<div class="dsec"><div class="note"><b>상세 정보 비공개</b><br>이 캐릭터는 배틀넷 계정의 개인정보 설정에서 <b>커뮤니티 사이트 및 앱</b> 공개가 꺼져 있어 장비와 전문기술을 불러올 수 없습니다. 본인이 Battle.net 계정 설정 → 개인정보 → 게임 데이터 및 프로필에서 켜면 다음 갱신부터 표시됩니다.</div></div>';
-      return h + actionsHTML(m);
+      h += '<div class="note"><b>상세 정보 비공개</b><br>배틀넷 계정의 개인정보 설정에서 <b>커뮤니티 사이트 및 앱</b> 공개가 꺼져 있어 장비와 전문기술을 불러올 수 없습니다. 본인이 Battle.net 계정 관리 → 개인정보 → 게임 데이터 및 프로필에서 켜면 다음 갱신부터 표시됩니다.</div>';
+      return h + actsHTML(m);
     }
-    if (m.stale) h += '<div class="dsec"><div class="note">이번 갱신에서 이 캐릭터 정보를 받지 못해 이전에 받은 정보를 보여줍니다.</div></div>';
+    if (m.stale) h += '<div class="note">이번 갱신에서 이 캐릭터 정보를 받지 못해 이전에 받은 정보를 보여줍니다.</div>';
 
-    // 장비
     gearIndex = [];
     const by = {};
     (m.gear || []).forEach((g) => { by[g.slot] = g; });
     const cell = (slot) => {
       const g = by[slot];
-      if (!g) return '<div class="slot none" style="--q:#2A3240;--qbg:transparent"><span class="ic"></span><span class="tx"><span class="sl">' + SLOT_NAME[slot] + '</span><span class="in" style="color:var(--dim)">비어 있음</span></span></div>';
-      const i = gearIndex.push(g) - 1;
-      const q = Q[g.quality] || Q.COMMON;
-      const ic = g.icon ? '<img src="' + esc(g.icon) + '" alt="" loading="lazy">' + (g.ilvl ? '<span class="il num">' + g.ilvl + '</span>' : '') : '<span class="num">' + esc(g.ilvl ?? '') + '</span>';
-      return '<button type="button" class="slot" data-gi="' + i + '" style="--q:' + q + ';--qbg:' + q + '1F" aria-label="' + esc((g.slotName || SLOT_NAME[slot]) + ': ' + g.name) + '"><span class="ic">' + ic + '</span><span class="tx"><span class="sl">' + esc(g.slotName || SLOT_NAME[slot]) + '</span><span class="in ell">' + esc(g.name) + '</span></span></button>';
+      if (!g) return '<div class="slot none" style="--q:#3A3F44;--qt:transparent"><span class="ic"></span><span class="t"><span class="n" style="display:block;color:var(--faint)">비어 있음</span><span class="s" style="display:block">' + SLOT_KO[slot] + '</span></span></div>';
+      const i = gearIndex.push(g) - 1, q = Q[g.quality] || Q.COMMON, sn = SLOT_KO[g.slot] || g.slotName || '';
+      return '<button type="button" class="slot" data-gi="' + i + '" style="--q:' + q + ';--qt:' + q + '55" aria-label="' + esc(sn + ': ' + g.name) + '"><span class="ic">' + (g.icon ? '<img src="' + esc(g.icon) + '" alt="" loading="lazy">' : '') + '</span>' +
+        '<span class="t"><span class="n ell" style="display:block">' + esc(g.name) + '</span><span class="s mn" style="display:block">' + esc(sn) + (g.ilvl ? ' · ' + g.ilvl : '') + '</span></span></button>';
     };
-    const armor = ARMOR.concat(['SHIRT', 'TABARD'].filter((s) => by[s]));
-    const weapons = WEAPONS.filter((s) => by[s]);
-    if (!(m.gear || []).length) {
-      h += '<div class="dsec"><h3>착용 장비</h3><div class="hint">장비 정보가 없습니다.</div></div>';
+    if ((m.gear || []).length) {
+      const armor = ARMOR.concat(['SHIRT', 'TABARD'].filter((s) => by[s]));
+      const weapons = WEAPONS.filter((s) => by[s]);
+      h += '<div class="dsec"><div class="dt"><b>착용 장비</b><span class="lbl">접속 종료 시점 기준</span></div><div class="gear">' + armor.concat(weapons).map(cell).join('') + '</div></div>';
     } else {
-      h += '<div class="dsec"><div class="dtitle"><h3>착용 장비</h3><span class="hint">접속 종료 시점 기준 · 마우스를 올리면 상세</span></div>' +
-        '<div class="gear">' + armor.map(cell).join('') + '</div>' +
-        (weapons.length ? '<div class="gear">' + weapons.map(cell).join('') + '</div>' : '') +
-        '<div class="qlegend"><i><span style="color:' + Q.UNCOMMON + '">■</span> 고급</i><i><span style="color:' + Q.RARE + '">■</span> 희귀</i><i><span style="color:' + Q.EPIC + '">■</span> 영웅</i><i><span style="color:' + Q.LEGENDARY + '">■</span> 전설</i></div></div>';
+      h += '<div class="dsec"><div class="dt"><b>착용 장비</b></div><div class="sub" style="padding:10px 0">장비 정보가 없습니다.</div></div>';
     }
 
-    // 전문기술
     const ps = profs(m), ss = secs(m);
-    h += '<div class="dsec"><h3>전문기술</h3>';
-    if (!ps.length && !ss.length) h += '<div class="hint">배운 전문기술이 없거나 정보가 없습니다.</div>';
+    h += '<div class="prof"><b style="font-size:14px">전문기술</b>';
+    if (!ps.length && !ss.length) h += '<div class="sub">배운 전문기술이 없거나 정보가 없습니다.</div>';
     ps.forEach((p) => {
-      const mx = p.max || capLv();
-      h += '<div class="pbar"><div class="l"><span>' + esc(p.name) + '</span><span class="num">' + esc(p.skill ?? 0) + ' / ' + esc(mx) + '</span></div><div class="track"><span style="width:' + Math.min(100, Math.round(((p.skill || 0) / capLv()) * 100)) + '%"></span></div></div>';
-      if (p.recipes && p.recipes.length) h += '<details class="rc"><summary>' + esc(p.name) + ' 제작법 ' + p.recipes.length + '개</summary><ul>' + p.recipes.map((r) => '<li>' + esc(r) + '</li>').join('') + '</ul></details>';
+      const full = p.skill >= cap(), w = Math.min(100, Math.round(((p.skill || 0) / cap()) * 100));
+      h += '<div><div class="l"><span>' + esc(p.name) + '</span><span class="mn" style="color:' + (full ? 'var(--gold)' : 'var(--muted)') + '">' + esc(p.skill || 0) + ' / ' + esc(p.max || cap()) + '</span></div><div class="bar"><span style="width:' + w + '%;background:' + (full ? 'var(--gold)' : 'var(--soft)') + '"></span></div></div>';
     });
-    if (ss.length) h += '<div class="sec2">' + ss.map((p) => '<div><div class="l" style="display:flex;justify-content:space-between"><span>' + esc(p.name) + '</span><span class="num">' + esc(p.skill ?? 0) + '</span></div><div class="track"><span style="width:' + Math.min(100, Math.round(((p.skill || 0) / capLv()) * 100)) + '%"></span></div></div>').join('') + '</div>';
+    if (ss.length) h += '<div class="sec mn">' + ss.map((p) => esc(p.name) + ' ' + esc(p.skill || 0)).join(' · ') + '</div>';
     h += '</div>';
-    return h + actionsHTML(m);
+    return h + actsHTML(m);
   }
 
-  function actionsHTML(m) {
+  function actsHTML(m) {
     const url = D.site.armoryUrl ? D.site.armoryUrl.replace('{slug}', encodeURIComponent(m.slug)) : null;
-    return '<div class="dact">' + (url ? '<a class="btn gold" href="' + esc(url) + '" target="_blank" rel="noopener">전투정보실에서 보기 ↗</a>' : '') + '<button type="button" class="btn" id="copyChar">캐릭터 링크 복사</button></div>';
+    return '<div class="acts">' + (url ? '<a class="go" href="' + esc(url) + '" target="_blank" rel="noopener"><i><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="#141210" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i>전투정보실에서 보기</a>' : '<span></span>') +
+      '<button type="button" class="ul" id="copyChar">캐릭터 링크 복사</button></div>';
   }
 
   function tipHTML(g) {
-    const t = g.tip || {};
-    const q = Q[g.quality] || Q.COMMON;
-    let h = '<div class="nm2" style="color:' + q + '">' + esc(g.name) + '</div>';
+    const t = g.tip || {}, q = Q[g.quality] || Q.COMMON;
+    let h = '<div class="t1" style="color:' + q + '">' + esc(g.name) + '</div>';
     if (t.desc) h += '<div class="g">' + esc(t.desc) + '</div>';
-    if (t.lvl) h += '<div class="yl">' + esc(t.lvl) + '</div>';
+    if (t.lvl) h += '<div class="y mn">' + esc(t.lvl) + '</div>';
     if (t.bind) h += '<div>' + esc(t.bind) + '</div>';
     if (t.unique) h += '<div>' + esc(t.unique) + '</div>';
     if (t.inv || t.sub) h += '<div class="two"><span>' + esc(t.inv || '') + '</span><span>' + esc(t.sub || '') + '</span></div>';
-    if (t.dmg || t.speed) h += '<div class="two num"><span>' + esc(t.dmg || '') + '</span><span>' + esc(t.speed || '') + '</span></div>';
-    if (t.dps) h += '<div class="num">' + esc(t.dps) + '</div>';
-    if (t.armor) h += '<div class="num">' + esc(t.armor) + '</div>';
-    (t.stats || []).forEach((s) => { h += '<div class="num"' + (s.c && s.c !== 'rgb(255,255,255)' ? ' style="color:' + esc(s.c) + '"' : '') + '>' + esc(s.t) + '</div>'; });
+    if (t.dmg || t.speed) h += '<div class="two mn"><span>' + esc(t.dmg || '') + '</span><span>' + esc(t.speed || '') + '</span></div>';
+    if (t.dps) h += '<div class="mn">' + esc(t.dps) + '</div>';
+    if (t.armor) h += '<div class="mn">' + esc(t.armor) + '</div>';
+    (t.stats || []).forEach((s) => { h += '<div class="mn"' + (s.c && s.c !== 'rgb(255,255,255)' ? ' style="color:' + esc(s.c) + '"' : '') + '>' + esc(s.t) + '</div>'; });
     (t.ench || []).forEach((e) => { h += '<div class="g">' + esc(e) + '</div>'; });
-    if (t.dur) h += '<div class="num">' + esc(t.dur) + '</div>';
+    if (t.dur) h += '<div class="mn">' + esc(t.dur) + '</div>';
     if (t.reqClass) h += '<div>' + esc(t.reqClass) + '</div>';
-    if (t.req) h += '<div>' + esc(t.req) + '</div>';
+    if (t.req) h += '<div class="q">' + esc(t.req) + '</div>';
     (t.spells || []).forEach((s) => { h += '<div class="g">' + esc(s) + '</div>'; });
     if (t.set) {
-      h += '<div style="margin-top:6px" class="y">' + esc(t.set.name || '') + '</div>';
-      (t.set.items || []).forEach((it) => { h += '<div style="padding-left:10px" class="' + (it.on ? 'y' : 'gr') + '">' + esc(it.n || '') + '</div>'; });
-      (t.set.effects || []).forEach((e) => { h += '<div class="' + (e.on ? 'g' : 'gr') + '">' + esc(e.t || '') + '</div>'; });
+      h += '<div class="y" style="margin-top:6px">' + esc(t.set.name || '') + '</div>';
+      (t.set.items || []).forEach((it) => { h += '<div style="padding-left:10px" class="' + (it.on ? 'y' : 'q') + '">' + esc(it.n || '') + '</div>'; });
+      (t.set.effects || []).forEach((e) => { h += '<div class="' + (e.on ? 'g' : 'q') + '">' + esc(e.t || '') + '</div>'; });
     }
     if (t.flavor) h += '<div class="y">"' + esc(t.flavor) + '"</div>';
-    if (!t.lvl && g.ilvl) h += '<div class="gr num">아이템 레벨 ' + g.ilvl + '</div>';
+    if (!t.lvl && g.ilvl) h += '<div class="q mn">아이템 레벨 ' + g.ilvl + '</div>';
     return h;
   }
 
@@ -639,8 +512,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding
   function select(slug, fromUser) {
     S.sel = slug;
     try { history.replaceState(null, '', '#c=' + encodeURIComponent(slug)); } catch (e) {}
-    document.querySelectorAll('[data-slug].on').forEach((el) => el.classList.remove('on'));
-    document.querySelectorAll('tr[data-slug], .mcard[data-slug]').forEach((el) => { if (el.dataset.slug === slug) el.classList.add('on'); });
+    document.querySelectorAll('#list [data-slug]').forEach((el) => el.classList.toggle('on', el.dataset.slug === slug));
     const det = $('detail');
     det.innerHTML = detailHTML();
     det.scrollTop = 0;
@@ -650,67 +522,50 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding
   function openSheet() { const d = $('detail'); d.classList.add('open'); $('backdrop').classList.add('open'); document.body.classList.add('lock'); d.focus({ preventScroll: true }); }
   function closeSheet() { const d = $('detail'); if (d) d.classList.remove('open'); $('backdrop').classList.remove('open'); document.body.classList.remove('lock'); hideTip(); }
 
-  function rerenderList() {
-    const content = document.querySelector('.content');
-    const old = content.querySelector('.roster');
-    const tmp = document.createElement('div');
-    tmp.innerHTML = rosterHTML();
-    old.replaceWith(tmp.firstChild);
-    bindList();
+  function refreshList() {
+    $('chips').innerHTML = chipsHTML();
+    $('list').innerHTML = listHTML();
+    document.querySelectorAll('.pcell').forEach((b) => b.setAttribute('aria-pressed', String(S.prof === b.dataset.prof)));
+    bindChips();
+  }
+
+  function bindChips() {
+    document.querySelectorAll('#chips .chip[data-cls]').forEach((b) => b.addEventListener('click', () => {
+      const v = b.dataset.cls ? Number(b.dataset.cls) : null;
+      S.cls = S.cls === v ? null : v;
+      refreshList();
+    }));
+    const cp = $('clearProf');
+    if (cp) cp.addEventListener('click', () => { S.prof = null; refreshList(); });
   }
 
   function bind() {
-    const q = $('q');
-    q.addEventListener('input', () => { S.q = q.value; rerenderList(); });
-    $('fLevel').addEventListener('change', (e) => { S.level = e.target.value; rerenderList(); });
-    $('fProf').addEventListener('change', (e) => { S.prof = e.target.value; rerenderList(); });
-    $('fSort').addEventListener('change', (e) => { S.sort = e.target.value; rerenderList(); });
-    const alts = $('fAlts');
-    if (alts) alts.addEventListener('change', () => { S.hideAlts = alts.checked; rerenderList(); });
-    document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => {
-      S.view = b.dataset.view;
-      try { localStorage.setItem('roster.view', S.view); } catch (e) {}
-      document.querySelectorAll('.seg button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      rerenderList();
+    bindChips();
+    $('list').addEventListener('click', (e) => { const el = e.target.closest('[data-slug]'); if (el) select(el.dataset.slug, true); });
+    document.querySelectorAll('.pcell').forEach((b) => b.addEventListener('click', () => {
+      S.prof = S.prof === b.dataset.prof ? null : b.dataset.prof;
+      refreshList();
+      $('roster').scrollIntoView({ block: 'start' });
     }));
-    document.querySelectorAll('.chip').forEach((b) => b.addEventListener('click', () => {
-      const v = b.dataset.cls ? Number(b.dataset.cls) : null;
-      S.cls = S.cls === v ? null : v;
-      document.querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', String((x.dataset.cls ? Number(x.dataset.cls) : null) === S.cls)));
-      rerenderList();
-    }));
-    document.querySelectorAll('.ptile').forEach((b) => b.addEventListener('click', () => {
-      S.prof = S.prof === b.dataset.prof ? 'all' : b.dataset.prof;
-      $('fProf').value = S.prof;
-      rerenderList();
-      document.querySelector('.roster').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }));
-    const rq = $('rq');
-    if (rq) {
-      const idx = recipeIndex();
-      rq.addEventListener('input', () => { S.rq = rq.value; $('rres').innerHTML = recipeResults(idx); });
-      $('rres').addEventListener('click', (e) => { const b = e.target.closest('[data-slug]'); if (b) select(b.dataset.slug, true); });
-    }
-    const more = $('evMore');
-    if (more) more.addEventListener('click', () => { S.evMore = !S.evMore; render(); });
-    bindList();
+    bindMore();
     bindDetail();
   }
 
-  function bindList() {
-    const box = document.querySelector('.roster');
-    box.addEventListener('click', (e) => {
-      const el = e.target.closest('[data-slug]');
-      if (el) select(el.dataset.slug, true);
+  function bindMore() {
+    const more = $('evMore');
+    if (more) more.addEventListener('click', () => {
+      S.evMore = !S.evMore;
+      const tmp = document.createElement('div');
+      tmp.innerHTML = updatesHTML();
+      $('updates').replaceWith(tmp.firstChild);
+      bindMore();
     });
   }
 
+  let tipShownAt = 0;
   function bindDetail() {
     const x = $('closeDetail');
-    if (x) {
-      x.hidden = !narrow();
-      x.addEventListener('click', closeSheet);
-    }
+    if (x) { x.hidden = !narrow(); x.addEventListener('click', closeSheet); }
     const cc = $('copyChar');
     if (cc) cc.addEventListener('click', () => copy(location.href.split('#')[0] + '#c=' + encodeURIComponent(S.sel), '캐릭터 링크를 복사했어요'));
     document.querySelectorAll('.slot[data-gi]').forEach((el) => {
@@ -719,16 +574,12 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding
       el.addEventListener('focus', show);
       el.addEventListener('mouseleave', hideTip);
       el.addEventListener('blur', hideTip);
-      el.addEventListener('click', () => {
-        if (el.classList.contains('act') && Date.now() - tipShownAt > 400) hideTip();
-        else show();
-      });
+      el.addEventListener('click', () => { if (el.classList.contains('act') && Date.now() - tipShownAt > 400) hideTip(); else show(); });
     });
     const det = $('detail');
-    if (det) det.addEventListener('scroll', hideTip, { passive: true });
+    if (det && !det.dataset.bound) { det.dataset.bound = '1'; det.addEventListener('scroll', hideTip, { passive: true }); }
   }
 
-  let tipShownAt = 0;
   function showTip(el) {
     const g = gearIndex[Number(el.dataset.gi)];
     if (!g) return;
@@ -738,32 +589,25 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding
     const tip = $('tip');
     tip.innerHTML = tipHTML(g);
     tip.hidden = false;
-    const r = el.getBoundingClientRect();
-    const tw = tip.offsetWidth, th = tip.offsetHeight, vw = window.innerWidth, vh = window.innerHeight;
-    let x = r.left - tw - 10;
-    if (x < 8) x = r.right + 10;
-    if (x + tw > vw - 8) x = Math.max(8, Math.min(vw - tw - 8, r.left));
-    let y = r.top;
-    if (x === r.left || (x < r.right && x + tw > r.left)) y = r.bottom + 8;
-    if (y + th > vh - 8) y = Math.max(8, (y === r.bottom + 8 ? r.top - th - 8 : vh - th - 8));
+    const r = el.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight, vw = window.innerWidth, vh = window.innerHeight;
+    const det = $('detail').getBoundingClientRect();
+    let x = det.left - tw - 14, y = r.top + r.height / 2 - th / 2;
+    if (x < 8) { x = Math.max(8, Math.min(vw - tw - 8, r.left)); y = r.bottom + 8; if (y + th > vh - 8) y = r.top - th - 8; }
+    y = Math.max(8, Math.min(vh - th - 8, y));
     tip.style.left = Math.round(x) + 'px';
     tip.style.top = Math.round(y) + 'px';
   }
-  function hideTip() {
-    $('tip').hidden = true;
-    document.querySelectorAll('.slot.act').forEach((s) => s.classList.remove('act'));
-  }
+  function hideTip() { $('tip').hidden = true; document.querySelectorAll('.slot.act').forEach((s) => s.classList.remove('act')); }
 
   function copy(text, msg) {
     const done = () => toast(msg);
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, () => fallback());
-    else fallback();
-    function fallback() {
+    const fallback = () => {
       const ta = document.createElement('textarea');
       ta.value = text; document.body.appendChild(ta); ta.select();
       try { document.execCommand('copy'); done(); } catch (e) { toast('복사하지 못했어요. 주소창의 링크를 직접 복사하세요.'); }
       ta.remove();
-    }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
   }
   let toastTimer;
   function toast(msg) {
@@ -777,11 +621,9 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding
   $('copyPage').addEventListener('click', () => copy(location.href.split('#')[0], '현황판 링크를 복사했어요'));
   $('backdrop').addEventListener('click', closeSheet);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { hideTip(); if (narrow()) closeSheet(); } });
-  window.addEventListener('resize', () => { hideTip(); const x = $('closeDetail'); if (x) x.hidden = !narrow(); if (!narrow()) closeSheet(); });
-  window.addEventListener('hashchange', () => {
-    const c = new URLSearchParams(location.hash.slice(1)).get('c');
-    if (D && c && c !== S.sel && byslug(c)) select(c, true);
-  });
+  window.addEventListener('resize', () => { hideTip(); syncCrest(); const x = $('closeDetail'); if (x) x.hidden = !narrow(); if (!narrow()) closeSheet(); });
+  window.addEventListener('hashchange', () => { const c = new URLSearchParams(location.hash.slice(1)).get('c'); if (D && c && c !== S.sel && byslug(c)) select(c, true); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncCrest);
   setInterval(() => { if (document.visibilityState === 'visible' && D) load(false); }, 10 * 60 * 1000);
   load(true);
 })();

@@ -129,6 +129,13 @@ async function pool(items, size, fn) {
 }
 
 // ---------- 정규화 ----------
+// 포에버 API가 전문기술 이름을 영어로 줄 때가 있어 한글로 바꿉니다.
+const PROF_KO = {
+  Alchemy: '연금술', Blacksmithing: '대장기술', Enchanting: '마법부여', Engineering: '기계공학',
+  Herbalism: '약초채집', Leatherworking: '가죽세공', Mining: '채광', Skinning: '무두질', Tailoring: '재봉술',
+  Cooking: '요리', 'First Aid': '응급치료', Fishing: '낚시', Jewelcrafting: '보석세공', Inscription: '주문각인', Archaeology: '고고학',
+};
+const profKo = (n) => (n && PROF_KO[n]) || n;
 const clean = (obj) => JSON.parse(JSON.stringify(obj, (k, v) => (Array.isArray(v) && !v.length ? undefined : v)));
 const str = (x) => (x == null ? undefined : typeof x === 'string' ? x : x.display_string ?? x.name ?? undefined);
 const rgb = (c) => (c && typeof c.r === 'number' ? `rgb(${c.r},${c.g},${c.b})` : undefined);
@@ -205,7 +212,7 @@ function normProfessions(p) {
         const best = tiers.reduce((a, t) => ((t.skill_points ?? 0) > (a.skill_points ?? 0) ? t : a), tiers[0]);
         const recipes = [...new Set(tiers.flatMap((t) => (t.known_recipes || []).map((r) => r.name)).filter(Boolean))];
         return clean({
-          name: x.profession?.name ?? x.name,
+          name: profKo(x.profession?.name ?? x.name),
           skill: best.skill_points ?? null,
           max: best.max_skill_points ?? null,
           recipes: recipes.length ? recipes : undefined,
@@ -349,6 +356,7 @@ async function fetchCharacter(entry) {
     classId: profile.character_class?.id ?? m.classId,
     className: profile.character_class?.name,
     race: profile.race?.name,
+    raceId: profile.race?.id ?? m.raceId,
     gender: profile.gender?.type,
     ilvl: profile.equipped_item_level ?? profile.average_item_level ?? averageIlvl(gear),
     lastLogin: profile.last_login_timestamp ?? null,
@@ -378,7 +386,7 @@ function diffEvents(prev, curr, at) {
     if (m.ilvl && o.ilvl && Math.floor(m.ilvl) > Math.floor(o.ilvl)) {
       events.push({ t: 'ilvl', ...who(m), from: Math.floor(o.ilvl), to: Math.floor(m.ilvl), at });
     }
-    const oldProfs = new Map([...(o.professions?.primary || []), ...(o.professions?.secondary || [])].map((p) => [p.name, p]));
+    const oldProfs = new Map([...(o.professions?.primary || []), ...(o.professions?.secondary || [])].map((p) => [profKo(p.name), p]));
     for (const p of [...(m.professions?.primary || []), ...(m.professions?.secondary || [])]) {
       const op = oldProfs.get(p.name);
       if (capOf(p) && (!op || !capOf(op))) events.push({ t: 'prof', ...who(m), prof: p.name, to: p.skill, at });
@@ -447,7 +455,7 @@ async function main() {
     if (!m.className && m.classId && classes[m.classId]) m.className = classes[m.classId].name;
     m.firstSeen = prevBySlug.get(m.slug)?.firstSeen || (prev && !prev.sample ? nowIso : null);
     if (config.alts && config.alts[m.slug]) m.main = config.alts[m.slug];
-    delete m.raceId;
+    if (m.raceId == null) delete m.raceId;
   }
 
   const out = {
