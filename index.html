@@ -120,6 +120,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .dh{padding:22px 24px 20px;border-bottom:1px solid rgba(255,255,255,.09)}
 .dh .row{display:flex;justify-content:space-between;align-items:center;min-height:20px}
 .x{width:44px;height:44px;margin:-12px -12px -12px 0;border:0;background:none;display:grid;place-items:center}
+.x:hover path{stroke:var(--ink)}
+.blank{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:min(560px,calc(100vh - 140px));padding:40px 32px 48px}
+.blank .ics{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;max-width:212px;margin-bottom:30px}
+.blank .ics img{width:52px;height:52px;border-radius:50%;filter:grayscale(1) brightness(.8);opacity:.38}
+.blank .bt{font-size:22px;font-weight:700;color:var(--hi)}
+.blank p{margin:10px 0 0;max-width:270px;font-size:14px;line-height:1.65;color:var(--muted);word-break:keep-all}
 .dn{font-size:30px;font-weight:700;line-height:1.25;letter-spacing:-.01em;overflow-wrap:anywhere}
 .dm{margin-top:4px;font-size:13px;color:var(--muted)}
 .did{display:flex;align-items:center;gap:16px;margin-top:12px}.did > div{min-width:0}
@@ -203,7 +209,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
   <img class="clouds" src="assets/clouds.webp" alt="" aria-hidden="true">
   <div class="wrap">
     <header class="top">
-      <div class="brand"><img src="assets/wow-forever-logo.png" alt="월드 오브 워크래프트: 포에버"><span id="brandName">Salary Thieves</span></div>
+      <div class="brand"><img src="assets/wow-forever-logo.png" alt="월드 오브 워크래프트: 포에버"><span id="brandName">월급도둑</span></div>
       <nav class="nav" aria-label="섹션">
         <a href="#top">현황</a><a href="#roster">길드원</a><a href="#updates">주요 소식</a><a href="#professions">전문기술</a>
       </nav>
@@ -324,8 +330,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
   function render() {
     const name = D.site.guildName || 'Guild';
     document.title = D.site.title || name + ' 길드 현황판';
-    $('brandName').textContent = name;
-    $('title').innerHTML = name.trim().split(/\s+/).map(esc).join('<br>') + '.';
+    $('title').innerHTML = name.trim().split(/\s+/).map(esc).join('<br>');
     $('sampleBadge').hidden = !D.sample;
     const horde = /horde|호드/i.test(D.site.faction || '');
     $('crestBox').hidden = horde;
@@ -334,10 +339,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
     $('live').classList.toggle('late', late);
     $('liveText').textContent = '업데이트 : ' + (D.updatedAt ? stamp(D.updatedAt) : '–') + (late ? ' (지연)' : '');
 
-    if (!S.sel || !byslug(S.sel)) {
-      const f = sorted(D.members.filter((m) => !m.private))[0] || D.members[0];
-      S.sel = f ? f.slug : null;
-    }
+    if (S.sel && !byslug(S.sel)) S.sel = null;
     $('app').innerHTML = compHTML() +
       '<section id="roster" aria-label="길드원"><h2 class="sec-h">길드원.</h2><div class="chips" id="chips" role="group" aria-label="직업 필터">' + chipsHTML() + '</div>' +
       '<div class="main"><div class="left"><div id="list">' + listHTML() + '</div>' + updatesHTML() + profsHTML() + '</div>' +
@@ -451,7 +453,13 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
 
   function detailHTML() {
     const m = S.sel && byslug(S.sel);
-    if (!m) return '<div class="note">목록에서 캐릭터를 고르세요.</div>';
+    if (!m) {
+      const seen = [...new Set(sorted(D.members).map((x) => x.classId))].filter((id) => CLASS_ICON[id]);
+      return '<div class="dh"><div class="row"><span class="lbl">캐릭터 상세</span></div></div>' +
+        '<div class="blank"><div class="ics" aria-hidden="true">' + seen.map((id) => '<img src="assets/classes/' + CLASS_ICON[id] + '.webp" alt="" width="52" height="52">').join('') + '</div>' +
+        '<div class="bt">캐릭터를 선택하세요</div>' +
+        '<p>길드원 목록에서 이름을 누르면 레벨, 특성, 전문기술, 착용 장비를 여기에서 볼 수 있어요.</p></div>';
+    }
     const c = color(m), main = m.main && byslug(m.main);
     let h = '<div class="dh"><div class="row"><span class="lbl">캐릭터 상세</span><button type="button" class="x" id="closeDetail" aria-label="상세 닫기"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#8E8C86" stroke-width="2" stroke-linecap="round"/></svg></button></div>' +
       '<div class="did">' + icon(m, 'dic') + '<div><div class="dn" style="color:' + c + '">' + fullName(m) + '</div>' +
@@ -538,6 +546,14 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
     bindDetail();
     if (fromUser && narrow()) openSheet();
   }
+  function deselect() {
+    S.sel = null;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    document.querySelectorAll('#list [data-slug].on').forEach((el) => el.classList.remove('on'));
+    closeSheet();
+    const det = $('detail');
+    if (det) { det.innerHTML = detailHTML(); det.scrollTop = 0; bindDetail(); }
+  }
   function openSheet() { const d = $('detail'); d.classList.add('open'); $('backdrop').classList.add('open'); document.body.classList.add('lock'); d.focus({ preventScroll: true }); }
   function closeSheet() { const d = $('detail'); if (d) d.classList.remove('open'); $('backdrop').classList.remove('open'); document.body.classList.remove('lock'); hideTip(); }
 
@@ -584,7 +600,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
   let tipShownAt = 0;
   function bindDetail() {
     const x = $('closeDetail');
-    if (x) { x.hidden = !narrow(); x.addEventListener('click', closeSheet); }
+    if (x) x.addEventListener('click', deselect);
     const cc = $('copyChar');
     if (cc) cc.addEventListener('click', () => copy(location.href.split('#')[0] + '#c=' + encodeURIComponent(S.sel), '캐릭터 링크를 복사했어요'));
     document.querySelectorAll('.slot[data-gi]').forEach((el) => {
@@ -638,10 +654,10 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
   }
 
   $('copyPage').addEventListener('click', () => copy(location.href.split('#')[0], '현황판 링크를 복사했어요'));
-  $('backdrop').addEventListener('click', closeSheet);
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { hideTip(); if (narrow()) closeSheet(); } });
-  window.addEventListener('resize', () => { hideTip(); syncCrest(); const x = $('closeDetail'); if (x) x.hidden = !narrow(); if (!narrow()) closeSheet(); });
-  window.addEventListener('hashchange', () => { const c = new URLSearchParams(location.hash.slice(1)).get('c'); if (D && c && c !== S.sel && byslug(c)) select(c, true); });
+  $('backdrop').addEventListener('click', deselect);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { hideTip(); if (S.sel) deselect(); } });
+  window.addEventListener('resize', () => { hideTip(); syncCrest(); if (!narrow()) closeSheet(); });
+  window.addEventListener('hashchange', () => { const c = new URLSearchParams(location.hash.slice(1)).get('c'); if (!D) return; if (c && c !== S.sel && byslug(c)) select(c, true); else if (!c && S.sel) deselect(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncCrest);
   setInterval(() => { if (document.visibilityState === 'visible' && D) load(false); }, 10 * 60 * 1000);
   load(true);

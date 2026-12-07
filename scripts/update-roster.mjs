@@ -348,7 +348,46 @@ async function fetchCharacter(entry) {
     gear,
     avatar: asset('avatar'),
     render: asset('main-raw') ?? asset('main'),
+    _guild: profile.guild ? { id: profile.guild.id, name: profile.guild.name } : undefined,
   });
+}
+
+// ---------- 직접 추가한 길드원 ----------
+// 블리자드의 길드원 목록(roster)은 며칠씩 늦게 갱신될 때가 있어, 새로 가입한 길드원이 빠질 수 있습니다.
+// config.json 의 extraMembers 에 적은 캐릭터는 목록에 없어도 프로필을 직접 받아 함께 보여 줍니다.
+//   "extraMembers": ["이름-성"]            등급을 모를 때
+//   "extraMembers": { "이름-성": 4 }        등급 번호(0이 길드장)까지 지정할 때
+function extraEntries() {
+  const x = config.extraMembers;
+  if (!x) return [];
+  const list = Array.isArray(x) ? x.map((s) => [s, null]) : Object.entries(x);
+  return list
+    .map(([s, rank]) => ({ slug: slugify(s), rank: Number.isInteger(rank) ? rank : null }))
+    .filter((e) => e.slug);
+}
+
+async function fetchExtra(e, guild, prevBySlug) {
+  let m;
+  try {
+    m = await fetchCharacter({ character: { slug: e.slug }, rank: e.rank });
+  } catch (err) {
+    console.warn(`  ! 직접 추가 ${e.slug}: ${err.message}`);
+    const old = prevBySlug.get(e.slug);
+    return old ? { ...old, rank: e.rank ?? old.rank, stale: true } : null;   // 일시적인 오류면 지난번 정보를 유지
+  }
+  if (m.private) {
+    console.warn(`  ! 직접 추가 ${e.slug}: 프로필을 찾지 못했습니다. 철자, 10레벨 이상인지, 가입 후 한 번 로그아웃했는지 확인하세요.`);
+    return null;
+  }
+  const g = m._guild;
+  const ours = !g || (g.id != null && guild?.id != null && g.id === guild.id) ||
+    (g.name && String(g.name).toLowerCase() === String(guild?.name || config.guildName || '').toLowerCase());
+  if (!ours) {
+    console.warn(`  ! 직접 추가 ${e.slug}: 프로필에 다른 길드(${g.name})로 나와 넣지 않았습니다.`);
+    return null;
+  }
+  console.log(`  + 직접 추가 ${e.slug} (${m.level}레벨)`);
+  return m;
 }
 
 // ---------- 변화 기록 ----------
@@ -410,7 +449,12 @@ async function main() {
 
   const { info, roster } = await fetchGuild();
   const entries = roster.members || [];
-  console.log(`길드원 ${entries.length}명 확인 — 캐릭터 정보를 받는 중…`);
+  const rosterSlugs = new Set(entries.map((e) => memberSlug(e.character || {})));
+  console.log(`블리자드 길드원 목록 ${entries.length}명 확인 — 캐릭터 정보를 받는 중…`);
+  if (prev && !prev.sample) {
+    const fresh = [...rosterSlugs].filter((s) => !prevBySlug.has(s));
+    console.log(fresh.length ? `  목록에 새로 보인 길드원: ${fresh.join(', ')}` : '  목록에 새로 보인 길드원 없음');
+  }
 
   let failed = 0;
   const members = await pool(entries, CONCURRENCY, async (entry) => {
@@ -425,6 +469,17 @@ async function main() {
       return old ? { ...old, ...base, stale: true } : { ...base, stale: true };
     }
   });
+
+  const extras = extraEntries().filter((e) => {
+    if (!rosterSlugs.has(e.slug)) return true;
+    console.log(`  - ${e.slug}: 이제 블리자드 길드원 목록에 나옵니다. config.json 의 extraMembers 에서 지워도 됩니다.`);
+    return false;
+  });
+  if (extras.length) {
+    const added = (await pool(extras, CONCURRENCY, (e) => fetchExtra(e, info, prevBySlug))).filter(Boolean);
+    members.push(...added);
+  }
+  for (const m of members) delete m._guild;
 
   // 아이템 레벨은 더 이상 쓰지 않습니다. 예전 버전이 남긴 값과 캐시를 정리합니다.
   for (const m of members) { delete m.ilvl; delete m.ilvlKnown; delete m.ilvlTotal; delete m.ilvlApi; }
@@ -473,7 +528,7 @@ async function main() {
 
   const priv = members.filter((m) => m.private).length;
   console.log(
-    `완료: ${members.length}명 (비공개 ${priv}명, 실패 ${failed}명), 새 변화 ${newEvents.length}건, ` +
+    `완료: ${members.length}명 (직접 추가 ${members.length - entries.length}명, 비공개 ${priv}명, 실패 ${failed}명), 새 변화 ${newEvents.length}건, ` +
       `아이콘 조회 ${iconFetches}건, API 호출 ${stats.calls}회 (재시도 ${stats.retries}), ${((Date.now() - started) / 1000).toFixed(1)}초`
   );
 }
