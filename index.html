@@ -92,14 +92,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cards{display:none}
 .empty{padding:40px 0;color:var(--muted)}
 
-/* 최근 변화 · 전문기술 */
+/* 주요 소식 · 전문기술 */
 #updates,#professions{padding-top:88px;scroll-margin-top:16px}
 .feed{margin-top:24px;border-top:1px solid var(--line)}
 .ev{display:grid;grid-template-columns:72px 200px minmax(0,1fr);gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line2);font-size:14px}
 .ev .d{color:var(--faint);font-size:12px}.ev .w{font-weight:600}.ev .t{color:var(--muted)}
 .more{margin-top:14px;min-height:44px;padding:0;border:0;background:none;color:var(--muted);font-size:13px;text-decoration:underline;text-underline-offset:4px}
-.ph{display:flex;justify-content:space-between;align-items:end;gap:16px}
-.ph span{font-size:12px;color:var(--dim)}
 .pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
 .pcell{display:flex;justify-content:space-between;align-items:end;gap:8px;padding:18px 20px;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:none;text-align:left}
 .pcell:hover{background:rgba(255,255,255,.03)}.pcell[aria-pressed="true"]{background:rgba(217,178,95,.08)}
@@ -194,7 +192,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
     <header class="top">
       <div class="brand"><img src="assets/wow-forever-logo.png" alt="월드 오브 워크래프트: 포에버"><span id="brandName">Salary Thieves</span></div>
       <nav class="nav" aria-label="섹션">
-        <a href="#top">현황</a><a href="#roster">길드원</a><a href="#updates">최근 변화</a><a href="#professions">전문기술</a>
+        <a href="#top">현황</a><a href="#roster">길드원</a><a href="#updates">주요 소식</a><a href="#professions">전문기술</a>
       </nav>
       <div class="status">
         <span class="live" id="live"><i></i><span id="liveText">불러오는 중</span></span>
@@ -365,7 +363,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
   }
 
   function profText(m) {
-    if (m.private) return '<span class="sub">정보 비공개</span>';
+    if (m.private) return '<span class="sub">정보 확인 불가</span>';
     const ps = profs(m);
     if (!ps.length) return '<span class="sub">—</span>';
     return ps.map((p) => esc(p.name) + ' <b class="mn" style="color:' + (p.skill >= cap() ? 'var(--gold)' : 'var(--ink)') + '">' + esc(p.skill == null ? '' : p.skill) + '</b>').join('<span class="sep"> / </span>');
@@ -407,26 +405,23 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
       ilvl: '아이템 레벨 ' + e.from + ' → ' + e.to, prof: pko(e.prof || '') + ' ' + (e.to || '') + ' 달성',
       rank: '등급 ' + rankName(e.from) + ' → ' + rankName(e.to),
     }[e.t] || e.t);
-    let h = '<section id="updates" aria-label="최근 변화"><h2 class="sec-h sm">최근 변화.</h2><div class="feed">';
+    let h = '<section id="updates" aria-label="주요 소식"><h2 class="sec-h sm">주요 소식.</h2><div class="feed">';
     h += list.length ? list.map((e) => '<div class="ev"><span class="d mn">' + mmdd(e.at) + '</span><span class="w" style="color:' + (CLASS_COLOR[e.classId] || '#C9C6BE') + '">' + esc(e.name) + (e.surname ? ' ' + esc(e.surname) : '') + '</span><span class="t">' + esc(what(e)) + '</span></div>').join('')
-      : '<div class="ev"><span class="t" style="grid-column:1 / -1">' + (D.sample ? '자동 갱신이 시작되면 레벨업·가입·전문기술 달성이 여기에 쌓입니다.' : '아직 기록된 변화가 없습니다. 다음 갱신부터 쌓입니다.') + '</span></div>';
+      : '<div class="ev"><span class="t" style="grid-column:1 / -1">아직 눈에 띄는 월급도둑은 없습니다.</span></div>';
     h += '</div>';
     if (EV.length > 10) h += '<button type="button" class="more" id="evMore">' + (S.evMore ? '접기' : '더 보기') + '</button>';
     return h + '</section>';
   }
 
   function profsHTML() {
-    const agg = {}, sec = {};
+    const agg = {};
     D.members.forEach((m) => {
       profs(m).forEach((p) => { const a = (agg[p.name] = agg[p.name] || { n: 0, c: 0 }); a.n++; if (p.skill >= cap()) a.c++; });
-      secs(m).forEach((p) => { sec[p.name] = (sec[p.name] || 0) + 1; });
     });
     const names = Object.keys(agg).sort((a, b) => agg[b].n - agg[a].n || a.localeCompare(b, 'ko'));
-    let h = '<section id="professions" aria-label="전문기술"><div class="ph"><h2 class="sec-h sm">전문기술.</h2><span>배운 인원 · 숙련 ' + cap() + ' 인원 · 누르면 목록 필터</span></div>';
+    let h = '<section id="professions" aria-label="전문기술"><h2 class="sec-h sm">전문기술.</h2>';
     h += names.length ? '<div class="pgrid">' + names.map((n) => '<button type="button" class="pcell" data-prof="' + esc(n) + '" aria-pressed="' + (S.prof === n) + '"><span><span class="pn" style="display:block">' + esc(n) + '</span><span class="pc mn" style="display:block">숙련 ' + cap() + ' · ' + agg[n].c + '명</span></span><span class="pv mn">' + agg[n].n + '<small> 명</small></span></button>').join('') + '</div>'
       : '<div class="secline">전문기술 정보가 아직 없습니다.</div>';
-    const sn = Object.keys(sec);
-    if (sn.length) h += '<div class="secline">보조 기술 — ' + sn.map((n) => esc(n) + ' ' + sec[n] + '명').join(' · ') + '</div>';
     return h + '</section>';
   }
 
@@ -443,7 +438,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
       '<div><div class="lbl">길드 등급</div><div class="r" style="color:' + rankColor(m.rank) + '">' + esc(rankName(m.rank) || '–') + '</div></div></div>';
 
     if (m.private) {
-      h += '<div class="note"><b>상세 정보 비공개</b><br>배틀넷 계정의 개인정보 설정에서 <b>커뮤니티 사이트 및 앱</b> 공개가 꺼져 있어 장비와 전문기술을 불러올 수 없습니다. 본인이 Battle.net 계정 관리 → 개인정보 → 게임 데이터 및 프로필에서 켜면 다음 갱신부터 표시됩니다.</div>';
+      h += '<div class="note"><b>상세 정보 확인 불가</b><br>배틀넷 계정의 개인정보 설정에서 <b>커뮤니티 사이트 및 앱</b> 공개가 꺼져 있어 장비와 전문기술을 불러올 수 없습니다. 본인이 Battle.net 계정 관리 → 개인정보 → 게임 데이터 및 프로필에서 켜면 다음 갱신부터 표시됩니다.</div>';
       return h + actsHTML(m);
     }
     if (m.stale) h += '<div class="note">이번 갱신에서 이 캐릭터 정보를 받지 못해 이전에 받은 정보를 보여줍니다.</div>';
