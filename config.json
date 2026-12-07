@@ -1,0 +1,20 @@
+{
+  "siteTitle": "Salary Thieves 길드 현황판",
+  "guildName": "Salary Thieves",
+  "guildSlug": "salary-thieves",
+  "region": "kr",
+  "locale": "ko_KR",
+  "rulesetLabel": "PvP",
+  "refreshHours": 3,
+  "maxLevel": 60,
+  "professionCap": 300,
+  "armoryUrl": "https://worldofwarcraft.blizzard.com/ko-kr/forever/kr/armory/character/{slug}",
+  "rankNames": {
+    "0": "길드장",
+    "1": "부길드장",
+    "2": "정예",
+    "3": "길드원",
+    "4": "신입"
+  },
+  "alts": {}
+}
