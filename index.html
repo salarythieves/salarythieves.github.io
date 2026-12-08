@@ -291,10 +291,11 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
   const pko = (n) => PROF_KO[n] || n;
   const tko = (m, n) => (TREE_KO[m.classId] && TREE_KO[m.classId][n]) || n;
   const rankName = (r) => (r == null ? '' : (D.site.rankNames && D.site.rankNames[r]) || r + '등급');
-  // '본캐만 보기': config.json 의 rankNames 에서 이름이 '본캐'인 등급만 본캐로 봅니다.
-  const MAIN_RANK = '본캐';
-  const isMain = (m) => m.rank != null && rankName(m.rank) === MAIN_RANK;
-  const hasMainRank = () => Object.values(D.site.rankNames || {}).includes(MAIN_RANK);
+  // '본캐만 보기': 부캐가 아닌 캐릭터를 모두 보여 줍니다 (길드장, 부길드장, 길드원 포함).
+  // 부캐 = config.json 의 rankNames 에서 이름이 '부캐'인 등급이거나, alts 설정으로 본캐가 연결된 캐릭터.
+  const ALT_RANK = '부캐';
+  const isMain = (m) => !m.main && !(m.rank != null && rankName(m.rank) === ALT_RANK);
+  const hasMainRank = () => Object.values(D.site.rankNames || {}).includes(ALT_RANK) || D.members.some((m) => m.main);
   const chk = (id, on) => (hasMainRank() ? '<label class="chk"><input type="checkbox" id="' + id + '"' + (on ? ' checked' : '') + '><span class="box" aria-hidden="true"><svg width=\"10\" height=\"10\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M2.5 6.2l2.3 2.3 4.7-5\" fill=\"none\" stroke=\"#0B1217\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span><span class="t">본캐만 보기</span></label>' : '');
   const rankColor = (r) => RANK_COLOR[Math.min(r == null ? 9 : r, 4)] || '#8E8C86';
   const VS = '<i class="vs">|</i>';
@@ -395,7 +396,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
     const nums = (c) => [c.hi ? '<b>' + c.hi + '</b>' : '', c.n > c.hi ? '<span class="lo">' + (c.n - c.hi) + '</span>' : ''].filter(Boolean).join('<span class="lo"> + </span>');
     const bar = (c, col) => (c.hi ? '<em style="flex:' + c.hi + ';background:' + col + '"></em>' : '') + (c.n > c.hi ? '<em class="lo" style="flex:' + (c.n - c.hi) + ';background:' + col + '"></em>' : '');
     const head = '<section class="comp" aria-label="직업 구성"><div class="comp-l"><div class="ttlrow"><div class="ttl">직업 구성</div>' + chk('compMain', S.compMain) + '</div>';
-    if (!total) return head + '<div class="cnt"><div><b class="mn">0</b><span class="u">명</span></div></div></div><div class="comp-empty">본캐 등급 캐릭터가 없습니다.</div></section>';
+    if (!total) return head + '<div class="cnt"><div><b class="mn">0</b><span class="u">명</span></div></div></div><div class="comp-empty">본캐로 볼 캐릭터가 없습니다.</div></section>';
     return head +
       '<div class="cnt"><div><b class="mn">' + total + '</b><span class="u">명</span></div>' +
       '<div class="key"><span><i></i>' + maxLv() + '레벨 <b class="mn">' + hiAll + '</b></span><span class="lo"><i></i>' + maxLv() + '레벨 미만 <b class="mn">' + (total - hiAll) + '</b></span></div></div></div>' +
