@@ -30,8 +30,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* 머리줄 */
 .top{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px;border-bottom:1px solid rgba(255,255,255,.09)}
-.brand{display:flex;align-items:center;gap:14px;font-family:'Manrope','Noto Sans KR',sans-serif;font-weight:800;font-size:16px;letter-spacing:-.01em}
+.brand{display:flex;align-items:center;gap:14px;font-family:'Manrope','Noto Sans KR',sans-serif;font-weight:800;font-size:16px;letter-spacing:-.01em;white-space:nowrap}
 .brand img{display:block;height:52px;width:auto}
+/* 길드 현황판과 레이드 일정 사이트를 오가는 링크. salarythieves/raid의 style.css와 같은 모양, 같은 위치입니다. */
+.hop{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid rgba(217,178,95,.5);border-radius:999px;color:var(--gold);font-size:13px;font-weight:700;letter-spacing:0;text-decoration:none;white-space:nowrap}
+.hop:hover{border-color:var(--gold);background:rgba(217,178,95,.12)}
 .nav{display:flex;gap:36px;font-size:13px}
 .nav a{text-decoration:none;color:var(--dim)}.nav a:hover{color:var(--ink)}
 .status{display:flex;align-items:center;gap:20px}
@@ -188,10 +191,16 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
   .backdrop.open{display:block;position:fixed;inset:0;z-index:55;background:rgba(3,6,8,.65)}
   body.lock{overflow:hidden}
 }
+@media (max-width:940px){
+  .live{display:none}
+  .nav{gap:24px}
+}
 @media (max-width:760px){
   .wrap{padding:0 18px}
-  .nav,.live{display:none}
-  .brand img{height:40px}
+  .nav{display:none}
+  .top{flex-wrap:wrap;align-content:center;gap:4px 10px;padding:12px 0}
+  .brand{gap:10px}.brand img{height:40px}
+  .hop{padding:0 10px}.top .pill{padding:0 14px}
   .hero{padding:48px 0 44px}
   .crest{display:none}
   .comp{grid-template-columns:1fr}
@@ -225,7 +234,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
   <img class="clouds" src="assets/clouds.webp" alt="" aria-hidden="true">
   <div class="wrap">
     <header class="top">
-      <div class="brand"><img src="assets/wow-forever-logo.png" alt="월드 오브 워크래프트: 포에버"><span id="brandName">월급도둑</span></div>
+      <div class="brand"><img src="assets/wow-forever-logo.png" alt="월드 오브 워크래프트: 포에버"><span id="brandName">월급도둑</span><a class="hop" href="https://salarythieves.github.io/raid/">레이드 일정</a></div>
       <nav class="nav" aria-label="섹션">
         <a href="#top">현황</a><a href="#roster">길드원</a><a href="#updates">주요 소식</a><a href="#professions">전문기술</a>
       </nav>
